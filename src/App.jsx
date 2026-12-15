@@ -348,16 +348,6 @@ export default function App() {
               Lihat User Persona
             </a>
           </div>
-
-          {/* Hero Figure */}
-          <ArtifactFigure
-            src="/images/wf07-lapor-kerusakan.png"
-            filename="wf07-lapor-kerusakan.png"
-            figureLabel="Gambar 1"
-            caption="Pratinjau layar high-fidelity WF-07 Laporkan Kerusakan pada sisi Pegawai (Dina) untuk mendokumentasikan temuan kerusakan di Vila Melati (Kamar utama), mengunggah foto bukti, dan menentukan tingkat keparahan sebelum dikirim ke pengelola."
-            sourceHint="Halaman Prototype Figma → WF-07 Laporkan Kerusakan (Pegawai)"
-            onZoom={setLightbox}
-          />
         </section>
 
         {/* SECTION 1: PROFIL PROYEK */}
@@ -911,7 +901,7 @@ export default function App() {
           <ArtifactFigure
             src="/images/ui-kit.png"
             filename="ui-kit.png"
-            figureLabel="Gambar 2"
+            figureLabel="Gambar 1"
             caption="Sistem desain ui-kit-makelar-v1 (7 Deadly Sins Palette, tipografi Plus Jakarta Sans & Inter, ikon 24px, form fields, upload dropzone, status badges, sidebar bernotifikasi, dan calendar unit cards). Artefak ini menjaga konsistensi visual di seluruh 43 layar prototipe."
             sourceHint="Halaman Ui Kit Figma"
             onZoom={setLightbox}
@@ -920,7 +910,7 @@ export default function App() {
           <ArtifactFigure
             src="/images/kalender-reservasi.png"
             filename="kalender-reservasi.png"
-            figureLabel="Gambar 3"
+            figureLabel="Gambar 2"
             caption="Layar WF-01 / 03 Kalender & Reservasi (Pengelola) yang menampilkan status unit secara real-time beserta sidebar navigasi dengan badge penghitung antrean Review Bukti dan Kerusakan."
             sourceHint="Halaman Prototype Figma → WF-01 / 03 Kalender & Reservasi"
             onZoom={setLightbox}
@@ -942,14 +932,14 @@ export default function App() {
                 jika dari Detail Tugas, mis. <em>Vila Melati · Kamar utama</em>), menuliskan gejala
                 kerusakan (<em>“AC kamar utama tidak menyala”</em>), mengunggah foto bukti, dan
                 menentukan perkiraan tingkat keparahan (
-                <span className="text-greed-400 font-medium">Sedang</span>).
+                <span className="text-greed-400 font-medium">Sedang</span>) (lihat Gambar 3).
               </li>
               <li>
                 <strong className="text-white">Langkah 2 (Pengelola — Detail Kerusakan KR-008):</strong>{' '}
                 Angka badge pada sidebar <code>Kerusakan</code> memandu pengelola memeriksa foto
                 bukti dan menilai apakah kerusakan <strong>Menghambat penyewaan?</strong> (
                 <span className="text-wrath-400 font-medium">Ya / Tidak</span>) serta menuliskan
-                rencana tindak lanjut (lihat Gambar 1).
+                rencana tindak lanjut (lihat Gambar 4).
               </li>
               <li>
                 <strong className="text-white">Langkah 3 (Keputusan & Pemblokiran Unit):</strong>{' '}
@@ -960,6 +950,15 @@ export default function App() {
               </li>
             </ol>
           </div>
+
+          <ArtifactFigure
+            src="/images/wf07-lapor-kerusakan.png"
+            filename="wf07-lapor-kerusakan.png"
+            figureLabel="Gambar 3"
+            caption="Layar WF-07 Laporkan Kerusakan pada sisi Pegawai (Dina) untuk mendokumentasikan temuan kerusakan di Vila Melati (Kamar utama), mengunggah foto bukti, dan menentukan kategori serta perkiraan tingkat keparahan."
+            sourceHint="Halaman Prototype Figma → WF-07 Laporkan Kerusakan (Pegawai)"
+            onZoom={setLightbox}
+          />
 
           <ArtifactFigure
             src="/images/wf07-detail-kerusakan.jpg"
