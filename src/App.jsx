@@ -25,8 +25,12 @@ const FIGMA_PROTOTYPE_EMBED_URL = `https://www.figma.com/embed?embed_host=share&
 const FIGMA_DESIGN_URL =
   'https://www.figma.com/design/ETaCIz0KGL3DYXoekBt5JC/ui-kit-makelar-v1?m=auto&t=Sq9NI0UIlZFEQZCe-6'
 
+const FIGMA_DESIGN_EMBED_URL = `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(FIGMA_DESIGN_URL)}`
+
 const FIGJAM_BOARD_URL =
   'https://www.figma.com/board/qanUOl4nmKp2YRQVXMPiJe/User-Persona?t=cYnc2jRw1nibfnES-6'
+
+const FIGJAM_BOARD_EMBED_URL = `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(FIGJAM_BOARD_URL)}`
 
 const NAV_ITEMS = [
   { id: 'profil', label: '1. Profil' },
@@ -320,54 +324,29 @@ export default function App() {
             </p>
           </div>
 
-          {/* CTA Buttons */}
+          {/* CTA Buttons (In-Page Showcase Navigation) */}
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href={FIGMA_PROTOTYPE_URL}
-              target="_blank"
-              rel="noreferrer"
+              href="#live-prototype"
               className="inline-flex items-center gap-2 rounded-xl bg-pride-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-pride-500/25 transition hover:bg-pride-600"
             >
               <Play className="w-4 h-4 fill-current" />
               Coba Prototipe Interaktif
-              <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <a
-              href={FIGMA_DESIGN_URL}
-              target="_blank"
-              rel="noreferrer"
+              href="#desain-web"
               className="inline-flex items-center gap-2 rounded-xl border border-sloth-700 bg-sloth-900 px-5 py-3 text-sm font-semibold text-sloth-200 transition hover:border-pride-500/60 hover:text-white"
             >
-              <Figma className="w-4 h-4 text-pride-400" />
-              Desain & UI Kit (Figma)
+              <LayoutGrid className="w-4 h-4 text-pride-400" />
+              Lihat Desain Web & UI Kit
             </a>
             <a
-              href={FIGJAM_BOARD_URL}
-              target="_blank"
-              rel="noreferrer"
+              href="#user-persona"
               className="inline-flex items-center gap-2 rounded-xl border border-sloth-700 bg-sloth-900 px-5 py-3 text-sm font-semibold text-sloth-200 transition hover:border-pride-500/60 hover:text-white"
             >
-              <Layers className="w-4 h-4 text-pride-400" />
-              Lihat Board Riset FigJam
+              <Users className="w-4 h-4 text-pride-400" />
+              Lihat User Persona
             </a>
-          </div>
-
-          {/* Quick Stats */}
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {[
-              { value: '5', label: 'Responden Riset' },
-              { value: '8', label: 'Sketsa Individu' },
-              { value: '7', label: 'Modul Wireflow' },
-              { value: '43', label: 'Layar Prototipe' },
-            ].map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-xl border border-sloth-800 bg-sloth-900/50 p-4 text-center"
-              >
-                <div className="font-display text-2xl font-bold text-white">{stat.value}</div>
-                <div className="mt-1 text-xs text-sloth-400">{stat.label}</div>
-              </div>
-            ))}
           </div>
 
           {/* Hero Figure */}
@@ -527,42 +506,81 @@ export default function App() {
             onZoom={setLightbox}
           />
 
-          <h3 className="mt-10 font-display text-lg font-bold text-white">
-            User Persona & Pemisahan Hak Akses
-          </h3>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-sloth-800 bg-sloth-900/50 p-4">
-              <div className="text-xs font-semibold uppercase text-pride-400">
-                M1 · Riset Parsial (R1 & R5)
+          <div id="user-persona" className="mt-10 scroll-mt-24">
+            <h3 className="font-display text-lg font-bold text-white">
+              User Persona & Pemisahan Hak Akses
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-sloth-400">
+              Profil persona dan board riset ditampilkan langsung di bawah ini agar dapat dilihat
+              tanpa perlu berpindah halaman.
+            </p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border border-sloth-800 bg-sloth-900/50 p-5">
+                <div className="text-xs font-semibold uppercase text-pride-400">
+                  M1 · Riset Parsial (R1 & R5)
+                </div>
+                <div className="mt-1 font-display text-base font-bold text-white">
+                  Pengelola Sewa Properti
+                </div>
+                <p className="mt-2 text-sm text-sloth-400">
+                  Membutuhkan kalender per unit, daftar tugas pegawai, foto sebelum–sesudah, daftar
+                  kerusakan, dan sinkronisasi OTA.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {['Kelola Unit & Tarif', 'Catat Reservasi', 'Review Bukti', 'Blokir Unit'].map(
+                    (perm) => (
+                      <span
+                        key={perm}
+                        className="rounded-md bg-pride-500/15 border border-pride-500/30 px-2 py-0.5 text-[11px] font-medium text-pride-300"
+                      >
+                        {perm}
+                      </span>
+                    )
+                  )}
+                </div>
               </div>
-              <div className="mt-1 font-display font-bold text-white">Pengelola Sewa Properti</div>
-              <p className="mt-2 text-sm text-sloth-400">
-                Membutuhkan kalender per unit, daftar tugas pegawai, foto sebelum–sesudah, daftar
-                kerusakan, dan sinkronisasi OTA.
-              </p>
+              <div className="rounded-xl border border-sloth-800 bg-sloth-900/50 p-5">
+                <div className="text-xs font-semibold uppercase text-greed-400">
+                  P1 · Proto-Persona (Validasi di Test)
+                </div>
+                <div className="mt-1 font-display text-base font-bold text-white">
+                  Pegawai Kebersihan & Pemeriksaan
+                </div>
+                <p className="mt-2 text-sm text-sloth-400">
+                  Membutuhkan daftar tugas, checklist, unggah foto bukti, lapor kerusakan, dan
+                  alasan revisi. Tidak dapat menyetujui kesiapan unit maupun mengubah tarif/booking.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {['Daftar Tugas', 'Checklist Kebersihan', 'Upload Foto Bukti', 'Lapor Kerusakan'].map(
+                    (perm) => (
+                      <span
+                        key={perm}
+                        className="rounded-md bg-greed-500/15 border border-greed-500/30 px-2 py-0.5 text-[11px] font-medium text-greed-400"
+                      >
+                        {perm}
+                      </span>
+                    )
+                  )}
+                </div>
+              </div>
             </div>
-            <div className="rounded-xl border border-sloth-800 bg-sloth-900/50 p-4">
-              <div className="text-xs font-semibold uppercase text-greed-400">
-                P1 · Proto-Persona (Validasi di Test)
+
+            {/* Embedded FigJam User Persona Board */}
+            <div className="mt-6 overflow-hidden rounded-2xl border border-sloth-800 bg-sloth-900 shadow-xl">
+              <div className="flex items-center justify-between border-b border-sloth-800 bg-sloth-950/60 px-4 py-2.5 text-xs text-sloth-400">
+                <span className="font-semibold text-sloth-200">
+                  Board Riset & User Persona (Interaktif)
+                </span>
+                <span>Geser / zoom langsung di area board</span>
               </div>
-              <div className="mt-1 font-display font-bold text-white">
-                Pegawai Kebersihan & Pemeriksaan
-              </div>
-              <p className="mt-2 text-sm text-sloth-400">
-                Membutuhkan daftar tugas, checklist, unggah foto bukti, lapor kerusakan, dan alasan
-                revisi. Tidak dapat menyetujui kesiapan unit maupun mengubah tarif/booking.
-              </p>
+              <iframe
+                title="Board User Persona Sewa Properti"
+                className="h-[520px] w-full"
+                src={FIGJAM_BOARD_EMBED_URL}
+                allowFullScreen
+              />
             </div>
           </div>
-
-          <ArtifactFigure
-            src="/images/user-persona.png"
-            filename="user-persona.png"
-            figureLabel="Gambar 4"
-            caption="Profil User Persona M1 (Pengelola), Proto-Persona P1 (Pegawai), serta tabel pembagian hak akses operasional. Artefak ini digunakan untuk menentukan pemisahan menu pada Information Architecture."
-            sourceHint="Export dari FigJam Board → Bagian 5. User Persona (M1, P1, Tabel Pembagian Peran)"
-            onZoom={setLightbox}
-          />
 
           <h3 className="mt-10 font-display text-lg font-bold text-white">
             User Journey Map & Competitive Analysis
@@ -803,33 +821,40 @@ export default function App() {
             onZoom={setLightbox}
           />
 
-          {/* Live Figma Embed */}
-          <div id="live-prototype" className="mt-10 scroll-mt-24">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h3 className="font-display text-lg font-bold text-white">
-                  Coba Prototipe Interaktif Langsung (Figma Embed)
-                </h3>
-                <p className="mt-1 text-xs text-sloth-400">
-                  Klik langsung elemen di layar prototipe atau gunakan sidebar kiri untuk berpindah
-                  antar-alur kerja (WF-01 s/d WF-07).
-                </p>
-              </div>
-              <a
-                href={FIGMA_PROTOTYPE_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-pride-500/15 border border-pride-500/40 px-4 py-2 text-xs font-semibold text-pride-300 transition hover:bg-pride-500 hover:text-white"
-              >
-                <Play className="w-3.5 h-3.5 fill-current" />
-                Buka Layar Penuh
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+          {/* Web Design & UI Kit Embedded Showcase */}
+          <div id="desain-web" className="mt-12 scroll-mt-24">
+            <h3 className="font-display text-lg font-bold text-white">
+              Desain Web & Sistem UI Kit (Tampilan Langsung)
+            </h3>
+            <p className="mt-1 text-xs text-sloth-400">
+              Eksplorasi seluruh layar desain web (43 layar, WF-01 s/d WF-07) dan komponen UI Kit
+              langsung di bawah ini tanpa perlu keluar ke halaman Figma.
+            </p>
+            <div className="mt-3 overflow-hidden rounded-2xl border border-sloth-800 bg-sloth-900 shadow-xl">
+              <iframe
+                title="Desain Web & UI Kit Sewa Properti"
+                className="h-[560px] w-full"
+                src={FIGMA_DESIGN_EMBED_URL}
+                allowFullScreen
+              />
+            </div>
+          </div>
+
+          {/* Live Interactive Prototype Embed */}
+          <div id="live-prototype" className="mt-12 scroll-mt-24">
+            <div className="mb-3">
+              <h3 className="font-display text-lg font-bold text-white">
+                Coba Prototipe Interaktif Langsung
+              </h3>
+              <p className="mt-1 text-xs text-sloth-400">
+                Klik langsung elemen di layar prototipe atau gunakan sidebar kiri untuk mencoba
+                seluruh alur kerja (WF-01 s/d WF-07) langsung di portofolio ini.
+              </p>
             </div>
             <div className="overflow-hidden rounded-2xl border border-sloth-800 bg-sloth-900 shadow-xl">
               <iframe
                 title="Prototipe Interaktif Sewa Properti"
-                className="h-[600px] w-full"
+                className="h-[620px] w-full"
                 src={FIGMA_PROTOTYPE_EMBED_URL}
                 allowFullScreen
               />
