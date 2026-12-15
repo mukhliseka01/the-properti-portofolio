@@ -9,12 +9,24 @@ import {
   Layers,
   LayoutGrid,
   Menu,
+  Play,
   ShieldCheck,
   Sparkles,
   Users,
   X,
 } from 'lucide-react'
 import ArtifactFigure from './components/ArtifactFigure'
+
+const FIGMA_PROTOTYPE_URL =
+  'https://www.figma.com/proto/ETaCIz0KGL3DYXoekBt5JC/ui-kit-makelar-v1?node-id=5-3&p=f&t=W7oheklhlNSUCpnh-1&scaling=min-zoom&content-scaling=fixed&page-id=5%3A2&starting-point-node-id=5%3A3&show-proto-sidebar=1'
+
+const FIGMA_PROTOTYPE_EMBED_URL = `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(FIGMA_PROTOTYPE_URL)}`
+
+const FIGMA_DESIGN_URL =
+  'https://www.figma.com/design/ETaCIz0KGL3DYXoekBt5JC/ui-kit-makelar-v1?m=auto&t=Sq9NI0UIlZFEQZCe-6'
+
+const FIGJAM_BOARD_URL =
+  'https://www.figma.com/board/qanUOl4nmKp2YRQVXMPiJe/User-Persona?t=cYnc2jRw1nibfnES-6'
 
 const NAV_ITEMS = [
   { id: 'profil', label: '1. Profil' },
@@ -311,17 +323,26 @@ export default function App() {
           {/* CTA Buttons */}
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href="https://www.figma.com/design/ETaCIz0KGL3DYXoekBt5JC/ui-kit-makelar-v1?m=auto&t=Sq9NI0UIlZFEQZCe-6"
+              href={FIGMA_PROTOTYPE_URL}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-pride-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-pride-500/25 transition hover:bg-pride-600"
             >
-              <Figma className="w-4 h-4" />
-              Buka Prototipe Figma
+              <Play className="w-4 h-4 fill-current" />
+              Coba Prototipe Interaktif
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <a
-              href="https://www.figma.com/board/qanUOl4nmKp2YRQVXMPiJe/User-Persona?t=cYnc2jRw1nibfnES-6"
+              href={FIGMA_DESIGN_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-sloth-700 bg-sloth-900 px-5 py-3 text-sm font-semibold text-sloth-200 transition hover:border-pride-500/60 hover:text-white"
+            >
+              <Figma className="w-4 h-4 text-pride-400" />
+              Desain & UI Kit (Figma)
+            </a>
+            <a
+              href={FIGJAM_BOARD_URL}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-sloth-700 bg-sloth-900 px-5 py-3 text-sm font-semibold text-sloth-200 transition hover:border-pride-500/60 hover:text-white"
@@ -783,15 +804,33 @@ export default function App() {
           />
 
           {/* Live Figma Embed */}
-          <div className="mt-10">
-            <h3 className="mb-3 font-display text-lg font-bold text-white">
-              Pratinjau Prototipe Interaktif (Figma Embed)
-            </h3>
-            <div className="overflow-hidden rounded-2xl border border-sloth-800 bg-sloth-900">
+          <div id="live-prototype" className="mt-10 scroll-mt-24">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="font-display text-lg font-bold text-white">
+                  Coba Prototipe Interaktif Langsung (Figma Embed)
+                </h3>
+                <p className="mt-1 text-xs text-sloth-400">
+                  Klik langsung elemen di layar prototipe atau gunakan sidebar kiri untuk berpindah
+                  antar-alur kerja (WF-01 s/d WF-07).
+                </p>
+              </div>
+              <a
+                href={FIGMA_PROTOTYPE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-pride-500/15 border border-pride-500/40 px-4 py-2 text-xs font-semibold text-pride-300 transition hover:bg-pride-500 hover:text-white"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                Buka Layar Penuh
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+            <div className="overflow-hidden rounded-2xl border border-sloth-800 bg-sloth-900 shadow-xl">
               <iframe
-                title="Figma Prototype Sewa Properti"
-                className="h-[520px] w-full"
-                src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2FETaCIz0KGL3DYXoekBt5JC%2Fui-kit-makelar-v1%3Fm%3Dauto%26t%3DSq9NI0UIlZFEQZCe-6"
+                title="Prototipe Interaktif Sewa Properti"
+                className="h-[600px] w-full"
+                src={FIGMA_PROTOTYPE_EMBED_URL}
                 allowFullScreen
               />
             </div>
