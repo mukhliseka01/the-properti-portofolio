@@ -145,11 +145,11 @@ const PALETTE = [
 const SKETCH_ITEMS = [
   { code: 'I04', title: 'Grid Status Unit (P0 · F02)', file: 'sketsa-I04.png' },
   { code: 'I41', title: 'Checklist & Bukti Tugas (F05)', file: 'sketsa-I41.png' },
-  { code: 'I06', title: 'Kalender Cek Periode', file: 'sketsa-I06.png' },
-  { code: 'I13', title: 'Alur Penugasan & Jadwal', file: 'sketsa-I13.png' },
+  { code: 'I06', title: 'Kalender Cek Periode', file: 'sketsa-I06.jpg' },
+  { code: 'I13', title: 'Alur Penugasan & Jadwal', file: 'sketsa-I13.jpg' },
   { code: 'I23', title: 'Detail Properti & Tarif', file: 'sketsa-I23.png' },
   { code: 'I24', title: 'Pencatatan Reservasi', file: 'sketsa-I24.png' },
-  { code: 'I25', title: 'Review & Konfirmasi', file: 'sketsa-I25.png' },
+  { code: 'I25', title: 'Review & Konfirmasi', file: 'sketsa-I25.jpg' },
   { code: 'I31', title: 'Eksplorasi Tata Letak (2 Versi)', file: 'sketsa-I31.png' },
 ]
 
