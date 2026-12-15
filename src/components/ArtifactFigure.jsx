@@ -13,7 +13,7 @@ export default function ArtifactFigure({
   const [hasError, setHasError] = useState(false)
 
   return (
-    <figure className="my-8">
+    <figure className="my-8 reveal">
       {!hasError && src ? (
         <div
           onClick={() => onZoom && onZoom({ src, caption: `${figureLabel}. ${caption}` })}

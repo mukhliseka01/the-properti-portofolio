@@ -155,7 +155,7 @@ const SKETCH_ITEMS = [
 
 function PhaseBridge({ from, to, text }) {
   return (
-    <div className="mt-10 rounded-2xl border border-pride-500/30 bg-pride-900/20 p-5">
+    <div className="reveal mt-10 rounded-2xl border border-pride-500/30 bg-pride-900/20 p-5">
       <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-pride-300">
         <span>Jembatan Antarfase</span>
         <span className="inline-flex items-center gap-1 rounded-full bg-pride-500/20 px-2.5 py-0.5 text-pride-100">
@@ -169,7 +169,7 @@ function PhaseBridge({ from, to, text }) {
 
 function SectionHeading({ number, badge, title, subtitle }) {
   return (
-    <div className="mb-8">
+    <div className="reveal mb-8">
       <div className="mb-3 flex items-center gap-2.5">
         <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-pride-500/20 border border-pride-500/40 font-display text-xs font-bold text-pride-300">
           {number}
@@ -209,6 +209,29 @@ export default function App() {
     }
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  useEffect(() => {
+    const revealEls = document.querySelectorAll('.reveal')
+    if (!('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => el.classList.add('is-visible'))
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            obs.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+    )
+
+    revealEls.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
   }, [])
 
   const copyColor = (hex) => {
@@ -284,7 +307,7 @@ export default function App() {
       {/* Main Content */}
       <main className="mx-auto max-w-4xl px-4 pb-24 pt-12 sm:px-6 sm:pt-16">
         {/* HERO SECTION */}
-        <section className="pb-14 border-b border-sloth-800/80">
+        <section className="reveal pb-14 border-b border-sloth-800/80">
           <div className="flex flex-wrap gap-2 mb-6">
             {['UX Design', 'UI Design', 'Design Thinking', 'Case Study', 'Figma'].map((tag) => (
               <span
@@ -359,7 +382,7 @@ export default function App() {
             subtitle="Gambaran produk, pengguna sasaran, masalah awal, tujuan perancangan, serta pembagian peran kelompok."
           />
 
-          <div className="space-y-4 text-base leading-relaxed text-sloth-300">
+          <div className="reveal space-y-4 text-base leading-relaxed text-sloth-300">
             <p>
               <strong className="text-white">Sewa Properti</strong> adalah rancangan aplikasi web
               operasional (<code className="text-pride-300">1440 × 960</code>) untuk membantu
@@ -370,7 +393,7 @@ export default function App() {
             </p>
           </div>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <div className="reveal reveal-delay-1 mt-6 grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-sloth-800 bg-sloth-900/60 p-5">
               <div className="mb-2 flex items-center gap-2 text-pride-300 font-semibold text-sm">
                 <ShieldCheck className="w-4 h-4" /> Pengelola / Pemilik Properti
@@ -393,14 +416,16 @@ export default function App() {
             </div>
           </div>
 
-          <h3 className="mt-10 mb-4 font-display text-lg font-bold text-white">
+          <h3 className="reveal mt-10 mb-4 font-display text-lg font-bold text-white">
             Tim Kelompok & Pembagian Kontribusi
           </h3>
           <div className="space-y-3">
-            {TEAM_MEMBERS.map((member) => (
+            {TEAM_MEMBERS.map((member, idx) => (
               <div
                 key={member.nim}
-                className={`rounded-xl border p-4 ${
+                className={`reveal rounded-xl border p-4 ${
+                  idx % 2 === 1 ? 'reveal-delay-1' : ''
+                } ${
                   member.highlight
                     ? 'border-pride-500/50 bg-pride-900/20'
                     : 'border-sloth-800 bg-sloth-900/40'
@@ -427,7 +452,7 @@ export default function App() {
             subtitle="Wawancara mendalam semi-terstruktur (4–7 Oktober 2026) terhadap 5 responden dengan total 101 pertanyaan (60 terjawab)."
           />
 
-          <p className="text-base leading-relaxed text-sloth-300">
+          <p className="reveal text-base leading-relaxed text-sloth-300">
             Demi menjaga privasi sesuai ketentuan etika riset, identitas seluruh responden disamarkan
             menjadi kode <code className="text-pride-300">R1</code> hingga{' '}
             <code className="text-pride-300">R5</code>. Setiap wawancara diparafrasakan dan
@@ -435,10 +460,12 @@ export default function App() {
           </p>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            {RESPONDENTS.map((r) => (
+            {RESPONDENTS.map((r, idx) => (
               <div
                 key={r.code}
-                className="rounded-xl border border-sloth-800 bg-sloth-900/50 p-4"
+                className={`reveal rounded-xl border border-sloth-800 bg-sloth-900/50 p-4 ${
+                  idx % 2 === 1 ? 'reveal-delay-1' : ''
+                }`}
               >
                 <div className="flex items-center justify-between">
                   <span className="font-display text-sm font-bold text-white">
@@ -452,7 +479,7 @@ export default function App() {
           </div>
 
           {/* Ringkasan 4 Tema Observation (menggantikan placeholder Gambar 2) */}
-          <div className="mt-6 rounded-2xl border border-sloth-800 bg-sloth-900/60 p-5">
+          <div className="reveal mt-6 rounded-2xl border border-sloth-800 bg-sloth-900/60 p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-display text-sm font-bold text-white">
                 4 Tema Utama Hasil Observation (R1–R5)
@@ -510,18 +537,20 @@ export default function App() {
             subtitle="Sintesis 29 temuan Affinity Diagram, pemisahan hak akses User Persona, To-Be User Journey Map, Competitive Analysis, hingga Problem Statement & HMW."
           />
 
-          <h3 className="font-display text-lg font-bold text-white">Affinity Mapping</h3>
-          <p className="mt-2 text-sm leading-relaxed text-sloth-300">
-            Seluruh temuan wawancara dipecah menjadi <strong>29 catatan</strong> berlabel{' '}
-            <code className="text-pride-300">[MASALAH]</code>,{' '}
-            <code className="text-pride-300">[KEBUTUHAN]</code>,{' '}
-            <code className="text-pride-300">[PRAKTIK]</code>, dan{' '}
-            <code className="text-pride-300">[KONTEKS]</code> dalam 4 klaster: Informasi Properti
-            (7), Keamanan & Kepercayaan (7), Komunikasi & Koordinasi (7), serta Dokumen &
-            Pengelolaan (8).
-          </p>
+          <div className="reveal">
+            <h3 className="font-display text-lg font-bold text-white">Affinity Mapping</h3>
+            <p className="mt-2 text-sm leading-relaxed text-sloth-300">
+              Seluruh temuan wawancara dipecah menjadi <strong>29 catatan</strong> berlabel{' '}
+              <code className="text-pride-300">[MASALAH]</code>,{' '}
+              <code className="text-pride-300">[KEBUTUHAN]</code>,{' '}
+              <code className="text-pride-300">[PRAKTIK]</code>, dan{' '}
+              <code className="text-pride-300">[KONTEKS]</code> dalam 4 klaster: Informasi Properti
+              (7), Keamanan & Kepercayaan (7), Komunikasi & Koordinasi (7), serta Dokumen &
+              Pengelolaan (8).
+            </p>
+          </div>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="reveal reveal-delay-1 mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { cluster: 'Informasi Properti', count: '7 catatan', focus: 'Akurasi foto, tarif & status unit' },
               { cluster: 'Keamanan & Kepercayaan', count: '7 catatan', focus: 'Identitas, perjanjian & kuitansi sah' },
@@ -543,7 +572,7 @@ export default function App() {
             ))}
           </div>
 
-          <div id="user-persona" className="mt-10 scroll-mt-24">
+          <div id="user-persona" className="reveal mt-10 scroll-mt-24">
             <h3 className="font-display text-lg font-bold text-white">
               User Persona & Pemisahan Hak Akses
             </h3>
@@ -604,22 +633,24 @@ export default function App() {
             </div>
           </div>
 
-          <h3 className="mt-10 font-display text-lg font-bold text-white">
-            User Journey Map & Competitive Analysis
-          </h3>
-          <p className="mt-2 text-sm leading-relaxed text-sloth-300">
-            <em>To-Be User Journey Map</em> memetakan 7 tahap operasional Pengelola dan Pegawai
-            dengan status serah terima eksplisit (<code className="text-greed-400">Ditugaskan</code>{' '}
-            → <code className="text-greed-400">Dikerjakan</code> →{' '}
-            <code className="text-greed-400">Menunggu Review</code> →{' '}
-            <code className="text-envy-300">Disetujui</code>). Sementara <em>Competitive Analysis</em>{' '}
-            terhadap Traveloka, tiket.com, Rumah123, Guesty, dan Facebook menunjukkan celah solusi
-            berupa <strong>alur operasional ringkas khusus pengelola lokal beraset campuran</strong>
-            .
-          </p>
+          <div className="reveal">
+            <h3 className="mt-10 font-display text-lg font-bold text-white">
+              User Journey Map & Competitive Analysis
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-sloth-300">
+              <em>To-Be User Journey Map</em> memetakan 7 tahap operasional Pengelola dan Pegawai
+              dengan status serah terima eksplisit (<code className="text-greed-400">Ditugaskan</code>{' '}
+              → <code className="text-greed-400">Dikerjakan</code> →{' '}
+              <code className="text-greed-400">Menunggu Review</code> →{' '}
+              <code className="text-envy-300">Disetujui</code>). Sementara <em>Competitive Analysis</em>{' '}
+              terhadap Traveloka, tiket.com, Rumah123, Guesty, dan Facebook menunjukkan celah solusi
+              berupa <strong>alur operasional ringkas khusus pengelola lokal beraset campuran</strong>
+              .
+            </p>
+          </div>
 
           {/* Ringkasan Visual To-Be User Journey Map & Competitive Analysis */}
-          <div className="mt-5 grid gap-4 lg:grid-cols-2">
+          <div className="reveal reveal-delay-1 mt-5 grid gap-4 lg:grid-cols-2">
             <div className="rounded-2xl border border-sloth-800 bg-sloth-900/50 p-5">
               <div className="text-xs font-semibold uppercase tracking-wider text-pride-300">
                 Alur To-Be User Journey (7 Tahap)
@@ -685,7 +716,7 @@ export default function App() {
           </div>
 
           {/* 1 Pusat Embed Board Riset Lengkap (FigJam) */}
-          <div id="board-riset" className="mt-8 scroll-mt-24">
+          <div id="board-riset" className="reveal mt-8 scroll-mt-24">
             <div className="rounded-2xl border border-pride-500/30 bg-sloth-900/70 p-4 sm:p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -729,7 +760,7 @@ export default function App() {
           </div>
 
           {/* Problem Statement & HMW Highlight */}
-          <div className="mt-6 rounded-2xl border-l-4 border-pride-500 bg-sloth-900/80 p-6">
+          <div className="reveal mt-6 rounded-2xl border-l-4 border-pride-500 bg-sloth-900/80 p-6">
             <p className="text-xs font-semibold uppercase tracking-wider text-pride-300">
               Fokus Masalah Utama (PS-04 & HMW-04)
             </p>
@@ -762,7 +793,7 @@ export default function App() {
             subtitle="45 ide fitur dipetakan dalam Matriks Impact × Effort (31 ide P0 MVP), dilanjutkan 8 sketsa tangan individu."
           />
 
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="reveal grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-envy-500/30 bg-envy-500/5 p-4">
               <div className="text-xs font-bold uppercase text-envy-300">Quick Wins · 17 Ide (P0)</div>
               <p className="mt-1.5 text-sm text-sloth-300">
@@ -781,7 +812,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="reveal reveal-delay-1 mt-3 grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-sloth-800 bg-sloth-900/40 p-4">
               <div className="text-xs font-bold uppercase text-greed-400">
                 Fill-Ins & Ditunda · 14 Ide (P1/P2)
@@ -810,14 +841,16 @@ export default function App() {
             </div>
           </div>
 
-          <h3 className="mt-10 font-display text-lg font-bold text-white">
-            Sketsa Desain Awal Individu (I04, I06, I13, I23, I24, I25, I31, I41)
-          </h3>
-          <p className="mt-2 text-sm leading-relaxed text-sloth-300">
-            Dari total 17 ide <em>Quick Wins</em> kelompok, saya menuangkan{' '}
-            <strong>8 sketsa tangan di kertas bergaris</strong> untuk mengevaluasi kepadatan
-            informasi dan tata letak aksi utama sebelum masuk ke Figma:
-          </p>
+          <div className="reveal">
+            <h3 className="mt-10 font-display text-lg font-bold text-white">
+              Sketsa Desain Awal Individu (I04, I06, I13, I23, I24, I25, I31, I41)
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-sloth-300">
+              Dari total 17 ide <em>Quick Wins</em> kelompok, saya menuangkan{' '}
+              <strong>8 sketsa tangan di kertas bergaris</strong> untuk mengevaluasi kepadatan
+              informasi dan tata letak aksi utama sebelum masuk ke Figma:
+            </p>
+          </div>
 
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {SKETCH_ITEMS.map((item) => (
@@ -847,25 +880,29 @@ export default function App() {
             number="05"
             badge="Prototype"
             title="Merancang Prototipe & Sistem Desain"
-            subtitle="Information Architecture, UI Kit '7 Deadly Sins Palette', 43 layar interaktif (WF-01 s/d WF-07), dan bedah skenario utama WF-06."
+            subtitle="Information Architecture, UI Kit '7 Deadly Sins Palette', 43 layar interaktif (WF-01 s/d WF-07), dan bedah skenario utama WF-07."
           />
 
           {/* Interactive 7 Deadly Sins Palette */}
-          <h3 className="font-display text-lg font-bold text-white">
-            UI Kit Individu — Filosofi “7 Deadly Sins Palette”
-          </h3>
-          <p className="mt-2 text-sm leading-relaxed text-sloth-300">
-            Menggunakan <code className="text-pride-300">Plus Jakarta Sans</code> (Bold) untuk
-            heading dan <code className="text-pride-300">Inter</code> untuk teks operasional & tabel.
-            Klik kartu warna di bawah untuk menyalin kode hex:
-          </p>
+          <div className="reveal">
+            <h3 className="font-display text-lg font-bold text-white">
+              UI Kit Individu — Filosofi “7 Deadly Sins Palette”
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-sloth-300">
+              Menggunakan <code className="text-pride-300">Plus Jakarta Sans</code> (Bold) untuk
+              heading dan <code className="text-pride-300">Inter</code> untuk teks operasional & tabel.
+              Klik kartu warna di bawah untuk menyalin kode hex:
+            </p>
+          </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {PALETTE.map((c) => (
+            {PALETTE.map((c, idx) => (
               <button
                 key={c.hex}
                 onClick={() => copyColor(c.hex)}
-                className="group flex flex-col rounded-2xl border border-sloth-800 bg-sloth-900/70 p-4 text-left transition hover:border-pride-500/60"
+                className={`reveal group flex flex-col rounded-2xl border border-sloth-800 bg-sloth-900/70 p-4 text-left transition hover:border-pride-500/60 ${
+                  idx % 3 === 1 ? 'reveal-delay-1' : idx % 3 === 2 ? 'reveal-delay-2' : ''
+                }`}
               >
                 <div className="flex items-center justify-between w-full">
                   <div className="flex items-center gap-3">
@@ -917,7 +954,7 @@ export default function App() {
           />
 
           {/* Primary Scenario WF-07 */}
-          <div className="mt-12 rounded-2xl border border-pride-500/30 bg-sloth-900/50 p-6">
+          <div className="reveal mt-12 rounded-2xl border border-pride-500/30 bg-sloth-900/50 p-6">
             <div className="inline-flex items-center gap-2 rounded-full bg-pride-500/15 px-3 py-1 text-xs font-semibold text-pride-300">
               <Sparkles className="w-3.5 h-3.5" /> Skenario Utama (HMW-04) · WF-07 Laporan Kerusakan &
               Pemblokiran Unit
@@ -970,7 +1007,7 @@ export default function App() {
           />
 
           {/* Web Design & UI Kit Embedded Showcase */}
-          <div id="desain-web" className="mt-12 scroll-mt-24">
+          <div id="desain-web" className="reveal mt-12 scroll-mt-24">
             <h3 className="font-display text-lg font-bold text-white">
               Desain Web & Sistem UI Kit (Tampilan Langsung)
             </h3>
@@ -989,7 +1026,7 @@ export default function App() {
           </div>
 
           {/* Live Interactive Prototype Embed */}
-          <div id="live-prototype" className="mt-12 scroll-mt-24">
+          <div id="live-prototype" className="reveal mt-12 scroll-mt-24">
             <div className="mb-3">
               <h3 className="font-display text-lg font-bold text-white">
                 Coba Prototipe Interaktif Langsung
@@ -1025,7 +1062,7 @@ export default function App() {
             subtitle="Transparansi evaluasi internal Before–After serta rancangan skenario Usability Testing & target SUS."
           />
 
-          <div className="rounded-xl border border-greed-500/30 bg-greed-500/5 p-4 text-sm text-sloth-300">
+          <div className="reveal rounded-xl border border-greed-500/30 bg-greed-500/5 p-4 text-sm text-sloth-300">
             <strong className="text-greed-400">Catatan Transparansi:</strong> Hingga dokumentasi ini
             disusun, pengujian <em>Usability Testing</em> langsung kepada responden lapangan dan
             pengukuran skor <em>System Usability Scale (SUS)</em> belum dilaksanakan sehingga tidak
@@ -1033,7 +1070,7 @@ export default function App() {
             <em>wireframe</em> ke <em>high-fidelity</em> beserta rencana pengujian terstruktur.
           </div>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <div className="reveal reveal-delay-1 mt-6 grid gap-4 sm:grid-cols-2">
             <div className="rounded-xl border border-sloth-800 bg-sloth-900/50 p-5">
               <div className="text-xs font-bold uppercase text-sloth-400">
                 Sebelum Revisi (Wireframe Awal)
@@ -1056,7 +1093,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="mt-6 rounded-xl border border-sloth-800 bg-sloth-900/40 p-5">
+          <div className="reveal reveal-delay-2 mt-6 rounded-xl border border-sloth-800 bg-sloth-900/40 p-5">
             <h3 className="font-display text-base font-bold text-white">
               Rencana Usability Testing & Perbaikan Usulan
             </h3>
@@ -1090,7 +1127,7 @@ export default function App() {
             subtitle="Ringkasan hasil rancangan, keputusan desain yang berubah akibat riset, dan arah pengembangan selanjutnya."
           />
 
-          <div className="space-y-5 text-base leading-relaxed text-sloth-300">
+          <div className="reveal space-y-5 text-base leading-relaxed text-sloth-300">
             <p>
               Melalui lima tahapan <em>Design Thinking</em>, rancangan{' '}
               <strong className="text-white">Sewa Properti</strong> menghasilkan{' '}
@@ -1100,7 +1137,7 @@ export default function App() {
               hingga pemblokiran unit rusak—kini terdokumentasi secara transparan.
             </p>
 
-            <div className="rounded-2xl border border-sloth-800 bg-sloth-900/60 p-6">
+            <div className="reveal reveal-delay-1 rounded-2xl border border-sloth-800 bg-sloth-900/60 p-6">
               <h3 className="font-display text-base font-bold text-white">
                 Keputusan Desain yang Berubah Setelah Riset
               </h3>
