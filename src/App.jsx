@@ -351,11 +351,11 @@ export default function App() {
 
           {/* Hero Figure */}
           <ArtifactFigure
-            src="/images/wf06-detail-bukti.png"
-            filename="wf06-detail-bukti.png"
+            src="/images/wf07-detail-kerusakan.png"
+            filename="wf07-detail-kerusakan.png"
             figureLabel="Gambar 1"
-            caption="Pratinjau layar high-fidelity WF-06 / 05 Detail Bukti pada tampilan Pengelola untuk meninjau checklist dan foto bukti kebersihan sebelum menyetujui kesiapan unit. Layar ini digunakan sebagai gambaran awal solusi operasional yang menjadi fokus utama studi kasus."
-            sourceHint="Halaman Prototype Figma → WF-06 / 05 Detail Bukti"
+            caption="Pratinjau layar high-fidelity WF-07 Detail Kerusakan (KR-008 · Vila Melati) pada tampilan Pengelola untuk menilai apakah kerusakan menghambat penyewaan, mencatat tindak lanjut, dan memblokir unit sebelum terlanjur dipesan penyewa baru."
+            sourceHint="Halaman Prototype Figma → WF-07 Detail Kerusakan (Pengelola)"
             onZoom={setLightbox}
           />
         </section>
@@ -741,17 +741,18 @@ export default function App() {
           {/* Problem Statement & HMW Highlight */}
           <div className="mt-6 rounded-2xl border-l-4 border-pride-500 bg-sloth-900/80 p-6">
             <p className="text-xs font-semibold uppercase tracking-wider text-pride-300">
-              Fokus Masalah Utama (PS-03 & HMW-03)
+              Fokus Masalah Utama (PS-04 & HMW-04)
             </p>
             <p className="mt-2 text-base font-medium text-white">
-              “Pengelola properti sewa membutuhkan mekanisme pembuktian kebersihan yang terstruktur
-              dan dapat ditinjau ulang, karena laporan lisan atau pesan singkat ‘sudah selesai’ saja
-              tidak cukup untuk memastikan standar kebersihan terpenuhi sebelum penyewa baru masuk.”
+              “Pengelola properti sewa membutuhkan alur pelaporan kerusakan yang terstruktur dan
+              terhubung dengan status ketersediaan unit, karena laporan kerusakan yang hanya dikirim
+              lewat pesan singkat berisiko terlewat sehingga unit yang sedang bermasalah terlanjur
+              dipesan oleh penyewa baru.”
             </p>
             <p className="mt-3 text-sm italic text-sloth-300">
-              How Might We (HMW-03): Bagaimana kita dapat memudahkan pegawai mengirim bukti
-              kebersihan secara terstruktur sehingga pengelola dapat langsung meninjau, menyetujui,
-              atau meminta revisi dengan alasan yang jelas?
+              How Might We (HMW-04): Bagaimana kita dapat memudahkan pegawai melaporkan temuan
+              kerusakan beserta foto buktinya, sehingga pengelola dapat segera menilai dampak
+              sewa, mencatat tindak lanjut, dan memblokir unit sementara hingga perbaikan selesai?
             </p>
           </div>
 
@@ -925,42 +926,47 @@ export default function App() {
             onZoom={setLightbox}
           />
 
-          {/* Primary Scenario WF-06 */}
+          {/* Primary Scenario WF-07 */}
           <div className="mt-12 rounded-2xl border border-pride-500/30 bg-sloth-900/50 p-6">
             <div className="inline-flex items-center gap-2 rounded-full bg-pride-500/15 px-3 py-1 text-xs font-semibold text-pride-300">
-              <Sparkles className="w-3.5 h-3.5" /> Skenario Utama · WF-06 Bukti Kerja & Review
+              <Sparkles className="w-3.5 h-3.5" /> Skenario Utama (HMW-04) · WF-07 Laporan Kerusakan &
+              Pemblokiran Unit
             </div>
             <h3 className="mt-3 font-display text-xl font-bold text-white">
-              Verifikasi Bukti Kebersihan hingga Persetujuan atau Revisi
+              Pelaporan Kerusakan Lapangan hingga Evaluasi Dampak & Pemblokiran Unit
             </h3>
             <ol className="mt-4 space-y-3 text-sm leading-relaxed text-sloth-300 list-decimal list-inside">
               <li>
-                <strong className="text-white">Langkah 1 (Pegawai — WF-06/01 s/d 03):</strong>{' '}
-                Pegawai membuka <code>Tugas Saya</code>, mencentang checklist kebersihan, dan
-                mengunggah foto sebelum–sesudah melalui dropzone. Status berubah ke{' '}
-                <span className="text-greed-400 font-medium">Menunggu Review</span>.
+                <strong className="text-white">Langkah 1 (Pegawai — Laporkan Kerusakan):</strong>{' '}
+                Pegawai membuka menu <code>Laporkan Kerusakan</code>, memilih unit (otomatis terisi
+                jika dari Detail Tugas, mis. <em>Vila Melati · Kamar utama</em>), menuliskan gejala
+                kerusakan (<em>“AC kamar utama tidak menyala”</em>), mengunggah foto bukti, dan
+                menentukan perkiraan tingkat keparahan (
+                <span className="text-greed-400 font-medium">Sedang</span>).
               </li>
               <li>
-                <strong className="text-white">Langkah 2 (Pengelola — WF-06/04 s/d 05):</strong>{' '}
-                Angka badge pada sidebar <code>Review Bukti</code> memandu pengelola membuka detail
-                foto dan checklist dalam satu layar terpusat (lihat Gambar 1).
+                <strong className="text-white">Langkah 2 (Pengelola — Detail Kerusakan KR-008):</strong>{' '}
+                Angka badge pada sidebar <code>Kerusakan</code> memandu pengelola memeriksa foto
+                bukti dan menilai apakah kerusakan <strong>Menghambat penyewaan?</strong> (
+                <span className="text-wrath-400 font-medium">Ya / Tidak</span>) serta menuliskan
+                rencana tindak lanjut (lihat Gambar 1).
               </li>
               <li>
-                <strong className="text-white">Langkah 3 (Keputusan — WF-06/06 s/d 08):</strong>{' '}
-                Pengelola menekan <code>Setujui Bukti</code> (status menjadi{' '}
-                <span className="text-envy-300 font-medium">Disetujui</span>) atau{' '}
-                <code>Minta Revisi</code> yang mewajibkan pengisian alasan spesifik pada dialog
-                modal agar pegawai tahu persis bagian yang perlu diperbaiki.
+                <strong className="text-white">Langkah 3 (Keputusan & Pemblokiran Unit):</strong>{' '}
+                Jika menghambat penyewaan, pengelola menekan <code>Buka Detail Unit</code> untuk
+                memblokir unit sementara pada kalender sehingga unit tidak terlanjur dipesan
+                penyewa baru hingga perbaikan selesai; jika tidak menghambat, pengelola cukup
+                menekan <code>Simpan Tindak Lanjut</code>.
               </li>
             </ol>
           </div>
 
           <ArtifactFigure
-            src="/images/wf06-upload-bukti.png"
-            filename="wf06-upload-bukti.png"
+            src="/images/wf07-lapor-kerusakan.png"
+            filename="wf07-lapor-kerusakan.png"
             figureLabel="Gambar 4"
-            caption="Layar WF-06 / 02 Detail Tugas (Upload Bukti) pada sisi Pegawai untuk menyelesaikan checklist dan mengunggah foto bukti kebersihan sebelum–sesudah."
-            sourceHint="Halaman Prototype Figma → WF-06 / 02 Detail Tugas (Upload Bukti)"
+            caption="Layar WF-07 Laporkan Kerusakan pada sisi Pegawai (Dina) untuk mendokumentasikan temuan kerusakan di Vila Melati (Kamar utama), mengunggah foto bukti, dan memilih kategori serta perkiraan tingkat keparahan."
+            sourceHint="Halaman Prototype Figma → WF-07 Laporkan Kerusakan (Pegawai)"
             onZoom={setLightbox}
           />
 
