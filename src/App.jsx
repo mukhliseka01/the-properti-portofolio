@@ -1,0 +1,944 @@
+import React, { useEffect, useState } from 'react'
+import {
+  ArrowRight,
+  Check,
+  CheckCircle2,
+  Copy,
+  ExternalLink,
+  Figma,
+  Layers,
+  LayoutGrid,
+  Menu,
+  ShieldCheck,
+  Sparkles,
+  Users,
+  X,
+} from 'lucide-react'
+import ArtifactFigure from './components/ArtifactFigure'
+
+const NAV_ITEMS = [
+  { id: 'profil', label: '1. Profil' },
+  { id: 'empathize', label: '2. Empathize' },
+  { id: 'define', label: '3. Define' },
+  { id: 'ideate', label: '4. Ideate' },
+  { id: 'prototype', label: '5. Prototype' },
+  { id: 'test', label: '6. Test' },
+  { id: 'refleksi', label: '7. Refleksi' },
+]
+
+const TEAM_MEMBERS = [
+  {
+    name: 'Mukhlis Eka Saputra',
+    nim: '254311053',
+    highlight: true,
+    role: 'Mewawancarai responden agen/pengelola properti (R5) pada tahap Empathize, menyusun analisis riset & ideasi kelompok, membuat 8 sketsa desain ide prioritas (I04, I06, I13, I23, I24, I25, I31, I41), serta secara individu merancang sistem desain ui-kit-makelar-v1 (7 Deadly Sins Palette) dan prototipe interaktif 7 alur kerja (43 layar, fokus skenario utama WF-06).',
+  },
+  {
+    name: 'Royyan Azka Ramadhana',
+    nim: '254311045',
+    role: 'Mewawancarai responden pemilik properti pada tahap Empathize, mengolah sintesis masalah & ideasi kelompok, membuat sketsa ide prioritas I12, serta merancang sistem desain dan prototipe interaktif individu (fokus WF-05).',
+  },
+  {
+    name: 'Muhammad Istianto Ilham',
+    nim: '254311054',
+    role: 'Berkontribusi dalam pengolahan temuan riset, pemetaan masalah, ideasi, dan struktur navigasi kelompok, serta berfokus mengembangkan desain pada alur Kalender & Reservasi.',
+  },
+  {
+    name: 'Octha Fitrian Auliya Mustain',
+    nim: '254311048',
+    role: 'Melakukan wawancara dengan responden pemilik properti bersama Royyan serta wawancara tambahan dengan calon/mantan penyewa, lalu menyusun pemetaan temuan riset dan ideasi kelompok.',
+  },
+  {
+    name: 'Willman Tegar Pradana',
+    nim: '254311049',
+    role: 'Mewawancarai responden calon penyewa serta berkontribusi dalam pengelompokan temuan Affinity Diagram, perumusan masalah, dan diskusi ideasi kelompok.',
+  },
+]
+
+const RESPONDENTS = [
+  {
+    code: 'R1',
+    role: 'Pemilik Properti',
+    ratio: '13/23 terjawab',
+    summary:
+      'Mempromosikan properti lewat iklan dan tawaran langsung; pernah mengalami pembatalan mendadak pasca-booking dan kekosongan unit 5 bulan–1 tahun. Menuntut identitas jelas, perjanjian tertulis, dan laporan berkala saat dibantu pegawai.',
+  },
+  {
+    code: 'R2',
+    role: 'Pemilik Lahan',
+    ratio: '10/23 terjawab',
+    summary:
+      'Menyewakan lahan pertanian dengan perjanjian dua rangkap bermeterai; sesekali dibantu kerabat saat sibuk, namun kadang kesulitan menemui penyewa secara langsung.',
+  },
+  {
+    code: 'R3',
+    role: 'Calon Penyewa Lokal',
+    ratio: '14/18 terjawab',
+    summary:
+      'Mencari properti dengan berkeliling atau dibantu keluarga via Facebook. Sering menemukan foto berbeda dari aslinya, harga tidak tercantum, unit sudah terisi saat didatangi, dan pernah kehilangan dokumen di WhatsApp.',
+  },
+  {
+    code: 'R4',
+    role: 'Calon Penyewa Perantau',
+    ratio: '8/18 terjawab',
+    summary:
+      'Mencari kamar lewat aplikasi kos dan media sosial. Sulit menyaring harga/fasilitas/lokasi, pemilik lambat membalas, serta membutuhkan kejelasan status kontak (pemilik vs perantara) dan kuitansi sah.',
+  },
+  {
+    code: 'R5',
+    role: 'Agen / Pengelola Properti',
+    ratio: '15/19 terjawab',
+    summary:
+      'Menangani beberapa properti klien, melaporkan kondisi unit lewat foto/video, dan mengarsipkan berkas per properti. Kendala terbesarnya adalah jadwal pertemuan yang mendadak berubah dan saling berbenturan.',
+  },
+]
+
+const PALETTE = [
+  {
+    token: 'Primary',
+    name: 'Pride — Violet',
+    hex: '#6F35C9',
+    usage: 'Otoritas & kendali pemilik: tombol CTA utama, active state navigasi, headline, dan ikon.',
+  },
+  {
+    token: 'Neutral',
+    name: 'Sloth — Slate',
+    hex: '#0F172A',
+    usage: 'Ruang visual tenang & minim distraksi pada kanvas dark mode, tabel jadwal, kalender, dan formulir.',
+  },
+  {
+    token: 'Secondary',
+    name: 'Greed — Gold',
+    hex: '#E5A91D',
+    usage: 'Penanda nilai aset dan status transisi: Menunggu Review, Perlu Revisi, Dalam Perbaikan.',
+  },
+  {
+    token: 'Accent',
+    name: 'Wrath — Crimson',
+    hex: '#D62828',
+    usage: 'Sinyal urgensi tinggi: validasi error (login gagal, jadwal bentrok), laporan kerusakan, aksi hapus.',
+  },
+  {
+    token: 'Semantic Success',
+    name: 'Envy — Emerald',
+    hex: '#16A34A',
+    usage: 'Status positif: slot kalender Tersedia, bukti kerja Disetujui, pegawai Aktif, unit Siap Huni.',
+  },
+]
+
+const SKETCH_ITEMS = [
+  { code: 'I04', title: 'Grid Status Unit (P0 · F02)', file: 'sketsa-I04.png' },
+  { code: 'I41', title: 'Checklist & Bukti Tugas (F05)', file: 'sketsa-I41.png' },
+  { code: 'I06', title: 'Kalender Cek Periode', file: 'sketsa-I06.png' },
+  { code: 'I13', title: 'Alur Penugasan & Jadwal', file: 'sketsa-I13.png' },
+  { code: 'I23', title: 'Detail Properti & Tarif', file: 'sketsa-I23.png' },
+  { code: 'I24', title: 'Pencatatan Reservasi', file: 'sketsa-I24.png' },
+  { code: 'I25', title: 'Review & Konfirmasi', file: 'sketsa-I25.png' },
+  { code: 'I31', title: 'Eksplorasi Tata Letak (2 Versi)', file: 'sketsa-I31.png' },
+]
+
+function PhaseBridge({ from, to, text }) {
+  return (
+    <div className="mt-10 rounded-2xl border border-pride-500/30 bg-pride-900/20 p-5">
+      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-pride-300">
+        <span>Jembatan Antarfase</span>
+        <span className="inline-flex items-center gap-1 rounded-full bg-pride-500/20 px-2.5 py-0.5 text-pride-100">
+          {from} <ArrowRight className="w-3 h-3" /> {to}
+        </span>
+      </div>
+      <p className="mt-2 text-sm leading-relaxed text-sloth-300">{text}</p>
+    </div>
+  )
+}
+
+function SectionHeading({ number, badge, title, subtitle }) {
+  return (
+    <div className="mb-8">
+      <div className="mb-3 flex items-center gap-2.5">
+        <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-pride-500/20 border border-pride-500/40 font-display text-xs font-bold text-pride-300">
+          {number}
+        </span>
+        <span className="text-xs font-semibold uppercase tracking-widest text-pride-400">
+          {badge}
+        </span>
+      </div>
+      <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        {title}
+      </h2>
+      {subtitle && <p className="mt-2 text-base text-sloth-400">{subtitle}</p>}
+    </div>
+  )
+}
+
+export default function App() {
+  const [scrollProgress, setScrollProgress] = useState(0)
+  const [activeSection, setActiveSection] = useState('profil')
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [copiedHex, setCopiedHex] = useState(null)
+  const [lightbox, setLightbox] = useState(null)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight
+      setScrollProgress(docHeight > 0 ? (scrollTop / docHeight) * 100 : 0)
+
+      for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
+        const el = document.getElementById(NAV_ITEMS[i].id)
+        if (el && el.getBoundingClientRect().top <= 160) {
+          setActiveSection(NAV_ITEMS[i].id)
+          break
+        }
+      }
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  const copyColor = (hex) => {
+    navigator.clipboard?.writeText(hex)
+    setCopiedHex(hex)
+    setTimeout(() => setCopiedHex(null), 1500)
+  }
+
+  return (
+    <div className="min-h-screen bg-sloth-950 text-sloth-300">
+      {/* Top Reading Progress Bar */}
+      <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-sloth-900">
+        <div
+          className="h-full bg-gradient-to-r from-pride-500 via-pride-400 to-greed-400 transition-all duration-150"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
+
+      {/* Sticky Navigation */}
+      <header className="sticky top-1 z-40 border-b border-sloth-800/80 bg-sloth-950/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
+          <a href="#" className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-pride-500 font-display text-sm font-bold text-white shadow-lg shadow-pride-500/25">
+              SP
+            </span>
+            <div className="leading-tight">
+              <div className="font-display text-sm font-bold text-white">Sewa Properti</div>
+              <div className="text-[11px] text-sloth-400">UI/UX Case Study</div>
+            </div>
+          </a>
+
+          <nav className="hidden md:flex items-center gap-1">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                  activeSection === item.id
+                    ? 'bg-pride-500/20 text-pride-300 border border-pride-500/30'
+                    : 'text-sloth-400 hover:text-white hover:bg-sloth-900'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden rounded-lg border border-sloth-800 p-2 text-sloth-300 hover:bg-sloth-900"
+            aria-label="Toggle Menu"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-sloth-800 bg-sloth-950 px-4 py-3 space-y-1">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block rounded-lg px-3 py-2 text-sm text-sloth-300 hover:bg-sloth-900 hover:text-white"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        )}
+      </header>
+
+      {/* Main Content */}
+      <main className="mx-auto max-w-4xl px-4 pb-24 pt-12 sm:px-6 sm:pt-16">
+        {/* HERO SECTION */}
+        <section className="pb-14 border-b border-sloth-800/80">
+          <div className="flex flex-wrap gap-2 mb-6">
+            {['UX Design', 'UI Design', 'Design Thinking', 'Case Study', 'Figma'].map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full border border-sloth-800 bg-sloth-900 px-3 py-1 text-xs font-medium text-sloth-300"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <h1 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
+            SEWA PROPERTI — Merancang Sistem Operasional Sewa Properti, Verifikasi Bukti
+            Kebersihan, dan Kesiapan Unit
+          </h1>
+
+          <p className="mt-5 text-lg leading-relaxed text-sloth-400">
+            Studi kasus UI/UX tentang bagaimana pengelola mengatur aset campuran (vila, kamar, dan
+            tanah), memantau mutu pekerjaan pegawai lewat bukti terverifikasi, serta menjaga
+            kesiapan unit tetap terkendali tanpa jadwal bentrok.
+          </p>
+
+          {/* Academic Identity Card */}
+          <div className="mt-7 rounded-2xl border border-sloth-800 bg-sloth-900/70 p-5 text-sm">
+            <p className="font-semibold text-white">
+              Mukhlis Eka Saputra <span className="text-sloth-500">·</span>{' '}
+              <span className="text-pride-300">NIM 254311053</span>{' '}
+              <span className="text-sloth-500">·</span> Kelas 3B
+            </p>
+            <p className="mt-1 text-sloth-400">
+              Program Studi Teknologi Rekayasa Perangkat Lunak · Jurusan Teknik · Politeknik Negeri
+              Madiun
+            </p>
+            <p className="mt-1 text-sloth-400">
+              Mata Kuliah: Praktikum Proyek UAS Perancangan UI/UX · Dosen Pengampu: Rahmania
+              Kumalasari, S.Kom., M.Kom.
+            </p>
+          </div>
+
+          {/* CTA Buttons */}
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href="https://www.figma.com/design/ETaCIz0KGL3DYXoekBt5JC/ui-kit-makelar-v1?m=auto&t=Sq9NI0UIlZFEQZCe-6"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-pride-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-pride-500/25 transition hover:bg-pride-600"
+            >
+              <Figma className="w-4 h-4" />
+              Buka Prototipe Figma
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="https://www.figma.com/board/qanUOl4nmKp2YRQVXMPiJe/User-Persona?t=cYnc2jRw1nibfnES-6"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-sloth-700 bg-sloth-900 px-5 py-3 text-sm font-semibold text-sloth-200 transition hover:border-pride-500/60 hover:text-white"
+            >
+              <Layers className="w-4 h-4 text-pride-400" />
+              Lihat Board Riset FigJam
+            </a>
+          </div>
+
+          {/* Quick Stats */}
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {[
+              { value: '5', label: 'Responden Riset' },
+              { value: '8', label: 'Sketsa Individu' },
+              { value: '7', label: 'Modul Wireflow' },
+              { value: '43', label: 'Layar Prototipe' },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-xl border border-sloth-800 bg-sloth-900/50 p-4 text-center"
+              >
+                <div className="font-display text-2xl font-bold text-white">{stat.value}</div>
+                <div className="mt-1 text-xs text-sloth-400">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+
+          {/* Hero Figure */}
+          <ArtifactFigure
+            src="/images/wf06-detail-bukti.png"
+            filename="wf06-detail-bukti.png"
+            figureLabel="Gambar 1"
+            caption="Pratinjau layar high-fidelity WF-06 / 05 Detail Bukti pada tampilan Pengelola untuk meninjau checklist dan foto bukti kebersihan sebelum menyetujui kesiapan unit. Layar ini digunakan sebagai gambaran awal solusi operasional yang menjadi fokus utama studi kasus."
+            sourceHint="Halaman Prototype Figma → WF-06 / 05 Detail Bukti"
+            onZoom={setLightbox}
+          />
+        </section>
+
+        {/* SECTION 1: PROFIL PROYEK */}
+        <section id="profil" className="scroll-mt-24 py-14 border-b border-sloth-800/80">
+          <SectionHeading
+            number="01"
+            badge="Project Overview"
+            title="Profil Proyek"
+            subtitle="Gambaran produk, pengguna sasaran, masalah awal, tujuan perancangan, serta pembagian peran kelompok."
+          />
+
+          <div className="space-y-4 text-base leading-relaxed text-sloth-300">
+            <p>
+              <strong className="text-white">Sewa Properti</strong> adalah rancangan aplikasi web
+              operasional (<code className="text-pride-300">1440 × 960</code>) untuk membantu
+              pengelolaan aset sewa campuran—vila, kamar/kos, dan tanah—baik dengan skema harian
+              maupun bulanan. Fokus utamanya adalah menyatukan kepastian jadwal sewa dengan
+              pembuktian mutu kerja lapangan agar unit yang bermasalah tidak terlanjur dipesan oleh
+              penyewa baru.
+            </p>
+          </div>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl border border-sloth-800 bg-sloth-900/60 p-5">
+              <div className="mb-2 flex items-center gap-2 text-pride-300 font-semibold text-sm">
+                <ShieldCheck className="w-4 h-4" /> Pengelola / Pemilik Properti
+              </div>
+              <p className="text-sm leading-relaxed text-sloth-400">
+                Mengelola data unit & tarif, memantau kalender ketersediaan, mencatat reservasi
+                bebas bentrok, menugaskan pegawai, meninjau bukti kebersihan (setujui/revisi), serta
+                memblokir unit apabila ditemukan kerusakan.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-sloth-800 bg-sloth-900/60 p-5">
+              <div className="mb-2 flex items-center gap-2 text-greed-400 font-semibold text-sm">
+                <Users className="w-4 h-4" /> Pegawai Lapangan (Kebersihan & Pemeriksaan)
+              </div>
+              <p className="text-sm leading-relaxed text-sloth-400">
+                Menerima daftar tugas, mengerjakan checklist standar kebersihan, mengunggah foto
+                bukti kerja sebelum–sesudah, melaporkan kerusakan di lapangan, dan menindaklanjuti
+                catatan revisi dari pengelola.
+              </p>
+            </div>
+          </div>
+
+          <h3 className="mt-10 mb-4 font-display text-lg font-bold text-white">
+            Tim Kelompok & Pembagian Kontribusi
+          </h3>
+          <div className="space-y-3">
+            {TEAM_MEMBERS.map((member) => (
+              <div
+                key={member.nim}
+                className={`rounded-xl border p-4 ${
+                  member.highlight
+                    ? 'border-pride-500/50 bg-pride-900/20'
+                    : 'border-sloth-800 bg-sloth-900/40'
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-semibold text-white">{member.name}</span>
+                  <span className="rounded-md bg-sloth-950 border border-sloth-800 px-2 py-0.5 text-xs text-pride-300">
+                    NIM {member.nim}
+                  </span>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-sloth-400">{member.role}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* SECTION 2: EMPATHIZE */}
+        <section id="empathize" className="scroll-mt-24 py-14 border-b border-sloth-800/80">
+          <SectionHeading
+            number="02"
+            badge="Empathize"
+            title="Memahami Pengguna"
+            subtitle="Wawancara mendalam semi-terstruktur (4–7 Oktober 2026) terhadap 5 responden dengan total 101 pertanyaan (60 terjawab)."
+          />
+
+          <p className="text-base leading-relaxed text-sloth-300">
+            Demi menjaga privasi sesuai ketentuan etika riset, identitas seluruh responden disamarkan
+            menjadi kode <code className="text-pride-300">R1</code> hingga{' '}
+            <code className="text-pride-300">R5</code>. Setiap wawancara diparafrasakan dan
+            diringkas ke dalam kartu <em>Observation</em> lintas 4 tema utama.
+          </p>
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            {RESPONDENTS.map((r) => (
+              <div
+                key={r.code}
+                className="rounded-xl border border-sloth-800 bg-sloth-900/50 p-4"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-display text-sm font-bold text-white">
+                    {r.code} — {r.role}
+                  </span>
+                  <span className="text-xs text-sloth-500">{r.ratio}</span>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-sloth-400">{r.summary}</p>
+              </div>
+            ))}
+          </div>
+
+          <ArtifactFigure
+            src="/images/obs-wawancara.png"
+            filename="obs-wawancara.png"
+            figureLabel="Gambar 2"
+            caption="Ringkasan Observation hasil wawancara dari responden (identitas responden telah disamarkan) yang dikelompokkan ke dalam empat tema utama: Informasi Properti, Keamanan & Kepercayaan, Komunikasi & Koordinasi, serta Dokumen & Pengelolaan. Artefak ini digunakan untuk menyaring keluhan mentah menjadi pola masalah pada tahap Define."
+            sourceHint="Export dari FigJam Board → Bagian 2. Observation (sensor nama asli responden)"
+            onZoom={setLightbox}
+          />
+
+          <PhaseBridge
+            from="Empathize"
+            to="Define"
+            text="Wawancara membuktikan bahwa kekecewaan penyewa (informasi tidak akurat, unit sudah terisi, dokumen hilang di WhatsApp) berakar dari operasional internal pengelola yang masih manual dan terpisah-pisah. Temuan ini mengarahkan kami untuk menyusun ulang alur kerja internal pengelola dan pegawai di tahap Define."
+          />
+        </section>
+
+        {/* SECTION 3: DEFINE */}
+        <section id="define" className="scroll-mt-24 py-14 border-b border-sloth-800/80">
+          <SectionHeading
+            number="03"
+            badge="Define"
+            title="Merumuskan Masalah"
+            subtitle="Sintesis 29 temuan Affinity Diagram, pemisahan hak akses User Persona, To-Be User Journey Map, Competitive Analysis, hingga Problem Statement & HMW."
+          />
+
+          <h3 className="font-display text-lg font-bold text-white">Affinity Mapping</h3>
+          <p className="mt-2 text-sm leading-relaxed text-sloth-300">
+            Seluruh temuan wawancara dipecah menjadi <strong>29 catatan</strong> berlabel{' '}
+            <code className="text-pride-300">[MASALAH]</code>,{' '}
+            <code className="text-pride-300">[KEBUTUHAN]</code>,{' '}
+            <code className="text-pride-300">[PRAKTIK]</code>, dan{' '}
+            <code className="text-pride-300">[KONTEKS]</code> dalam 4 klaster: Informasi Properti
+            (7), Keamanan & Kepercayaan (7), Komunikasi & Koordinasi (7), serta Dokumen &
+            Pengelolaan (8).
+          </p>
+
+          <ArtifactFigure
+            src="/images/affinity-diagram.png"
+            filename="affinity-diagram.png"
+            figureLabel="Gambar 3"
+            caption="Pengelompokan Affinity Diagram berisi 29 catatan temuan ke dalam empat klaster tema utama. Artefak ini digunakan sebagai dasar penyusunan profil User Persona dan pemetaan prioritas masalah."
+            sourceHint="Export dari FigJam Board → Bagian 3. Affinity Diagram (sensor nama asli responden)"
+            onZoom={setLightbox}
+          />
+
+          <h3 className="mt-10 font-display text-lg font-bold text-white">
+            User Persona & Pemisahan Hak Akses
+          </h3>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-xl border border-sloth-800 bg-sloth-900/50 p-4">
+              <div className="text-xs font-semibold uppercase text-pride-400">
+                M1 · Riset Parsial (R1 & R5)
+              </div>
+              <div className="mt-1 font-display font-bold text-white">Pengelola Sewa Properti</div>
+              <p className="mt-2 text-sm text-sloth-400">
+                Membutuhkan kalender per unit, daftar tugas pegawai, foto sebelum–sesudah, daftar
+                kerusakan, dan sinkronisasi OTA.
+              </p>
+            </div>
+            <div className="rounded-xl border border-sloth-800 bg-sloth-900/50 p-4">
+              <div className="text-xs font-semibold uppercase text-greed-400">
+                P1 · Proto-Persona (Validasi di Test)
+              </div>
+              <div className="mt-1 font-display font-bold text-white">
+                Pegawai Kebersihan & Pemeriksaan
+              </div>
+              <p className="mt-2 text-sm text-sloth-400">
+                Membutuhkan daftar tugas, checklist, unggah foto bukti, lapor kerusakan, dan alasan
+                revisi. Tidak dapat menyetujui kesiapan unit maupun mengubah tarif/booking.
+              </p>
+            </div>
+          </div>
+
+          <ArtifactFigure
+            src="/images/user-persona.png"
+            filename="user-persona.png"
+            figureLabel="Gambar 4"
+            caption="Profil User Persona M1 (Pengelola), Proto-Persona P1 (Pegawai), serta tabel pembagian hak akses operasional. Artefak ini digunakan untuk menentukan pemisahan menu pada Information Architecture."
+            sourceHint="Export dari FigJam Board → Bagian 5. User Persona (M1, P1, Tabel Pembagian Peran)"
+            onZoom={setLightbox}
+          />
+
+          <h3 className="mt-10 font-display text-lg font-bold text-white">
+            User Journey Map & Competitive Analysis
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-sloth-300">
+            <em>To-Be User Journey Map</em> memetakan 7 tahap operasional Pengelola dan Pegawai
+            dengan status serah terima eksplisit (<code className="text-greed-400">Ditugaskan</code>{' '}
+            → <code className="text-greed-400">Dikerjakan</code> →{' '}
+            <code className="text-greed-400">Menunggu Review</code> →{' '}
+            <code className="text-envy-300">Disetujui</code>). Sementara <em>Competitive Analysis</em>{' '}
+            terhadap Traveloka, tiket.com, Rumah123, Guesty, dan Facebook menunjukkan celah solusi
+            berupa <strong>alur operasional ringkas khusus pengelola lokal beraset campuran</strong>
+            .
+          </p>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <ArtifactFigure
+              src="/images/user-journey-map.png"
+              filename="user-journey-map.png"
+              figureLabel="Gambar 5"
+              caption="Peta To-Be User Journey Map 7 tahap beserta titik serah terima status antara Pengelola dan Pegawai."
+              sourceHint="Export dari FigJam Board → Bagian 9. User Journey Map"
+              onZoom={setLightbox}
+            />
+            <ArtifactFigure
+              src="/images/competitive-analysis.png"
+              filename="competitive-analysis.png"
+              figureLabel="Gambar 6"
+              caption="Matriks Competitive Analysis terhadap 5 platform pembanding untuk memvalidasi pembeda produk."
+              sourceHint="Export dari FigJam Board → Bagian 4. Competitive Analysis"
+              onZoom={setLightbox}
+            />
+          </div>
+
+          {/* Problem Statement & HMW Highlight */}
+          <div className="mt-6 rounded-2xl border-l-4 border-pride-500 bg-sloth-900/80 p-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-pride-300">
+              Fokus Masalah Utama (PS-03 & HMW-03)
+            </p>
+            <p className="mt-2 text-base font-medium text-white">
+              “Pengelola properti sewa membutuhkan mekanisme pembuktian kebersihan yang terstruktur
+              dan dapat ditinjau ulang, karena laporan lisan atau pesan singkat ‘sudah selesai’ saja
+              tidak cukup untuk memastikan standar kebersihan terpenuhi sebelum penyewa baru masuk.”
+            </p>
+            <p className="mt-3 text-sm italic text-sloth-300">
+              How Might We (HMW-03): Bagaimana kita dapat memudahkan pegawai mengirim bukti
+              kebersihan secara terstruktur sehingga pengelola dapat langsung meninjau, menyetujui,
+              atau meminta revisi dengan alasan yang jelas?
+            </p>
+          </div>
+
+          <PhaseBridge
+            from="Define"
+            to="Ideate"
+            text="Penetapan PS-01 s/d PS-04 dan empat kelompok HMW mempersempit eksplorasi ide hanya pada fitur yang berdampak langsung pada kepastian jadwal, kejelasan tugas, bukti kerja visual, dan pemblokiran unit rusak."
+          />
+        </section>
+
+        {/* SECTION 4: IDEATE */}
+        <section id="ideate" className="scroll-mt-24 py-14 border-b border-sloth-800/80">
+          <SectionHeading
+            number="04"
+            badge="Ideate"
+            title="Mengembangkan dan Memilih Ide"
+            subtitle="45 ide fitur dipetakan dalam Matriks Impact × Effort (31 ide P0 MVP), dilanjutkan 8 sketsa tangan individu."
+          />
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border border-envy-500/30 bg-envy-500/5 p-4">
+              <div className="text-xs font-bold uppercase text-envy-300">Quick Wins · 17 Ide (P0)</div>
+              <p className="mt-1.5 text-sm text-sloth-300">
+                Grid status unit (<code>I04</code>), cek periode kalender (<code>I06</code>), form
+                kerusakan (<code>I11</code>), kelola properti & tarif, serta checklist tugas.
+              </p>
+            </div>
+            <div className="rounded-xl border border-pride-500/30 bg-pride-500/5 p-4">
+              <div className="text-xs font-bold uppercase text-pride-300">
+                Major Projects · 14 Ide (P0)
+              </div>
+              <p className="mt-1.5 text-sm text-sloth-300">
+                Unggah foto sebelum–sesudah, jadwal pegawai, hak akses peran, blokir unit rusak, dan
+                sinkronisasi OTA.
+              </p>
+            </div>
+          </div>
+
+          <ArtifactFigure
+            src="/images/prioritization-matrix.png"
+            filename="prioritization-matrix.png"
+            figureLabel="Gambar 7"
+            caption="Pemetaan 45 ide ke dalam kuadran Impact × Effort untuk menetapkan 31 ide MVP (P0) dan menunda fitur sekunder seperti rating/review serta verifikasi wajah."
+            sourceHint="Export dari FigJam Board → Bagian 8. Prioritization Idea (Impact x Effort)"
+            onZoom={setLightbox}
+          />
+
+          <h3 className="mt-10 font-display text-lg font-bold text-white">
+            Sketsa Desain Awal Individu (I04, I06, I13, I23, I24, I25, I31, I41)
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-sloth-300">
+            Dari total 17 ide <em>Quick Wins</em> kelompok, saya menuangkan{' '}
+            <strong>8 sketsa tangan di kertas bergaris</strong> untuk mengevaluasi kepadatan
+            informasi dan tata letak aksi utama sebelum masuk ke Figma:
+          </p>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {SKETCH_ITEMS.map((item) => (
+              <ArtifactFigure
+                key={item.code}
+                src={`/images/${item.file}`}
+                filename={item.file}
+                figureLabel={`Sketsa ${item.code}`}
+                caption={item.title}
+                sourceHint={`Taruh foto sketsa ${item.code} ke folder public/images/${item.file}`}
+                onZoom={setLightbox}
+                aspectClass="aspect-[4/3]"
+              />
+            ))}
+          </div>
+
+          <PhaseBridge
+            from="Ideate"
+            to="Prototype"
+            text="Fitur P0 yang lolos matriks Impact × Effort beserta tata letak dari 8 sketsa awal diterjemahkan langsung ke dalam Information Architecture, wireflow 7 modul (WF-01–WF-07), dan sistem desain visual ui-kit-makelar-v1."
+          />
+        </section>
+
+        {/* SECTION 5: PROTOTYPE */}
+        <section id="prototype" className="scroll-mt-24 py-14 border-b border-sloth-800/80">
+          <SectionHeading
+            number="05"
+            badge="Prototype"
+            title="Merancang Prototipe & Sistem Desain"
+            subtitle="Information Architecture, UI Kit '7 Deadly Sins Palette', 43 layar interaktif (WF-01 s/d WF-07), dan bedah skenario utama WF-06."
+          />
+
+          {/* Interactive 7 Deadly Sins Palette */}
+          <h3 className="font-display text-lg font-bold text-white">
+            UI Kit Individu — Filosofi “7 Deadly Sins Palette”
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-sloth-300">
+            Menggunakan <code className="text-pride-300">Plus Jakarta Sans</code> (Bold) untuk
+            heading dan <code className="text-pride-300">Inter</code> untuk teks operasional & tabel.
+            Klik kartu warna di bawah untuk menyalin kode hex:
+          </p>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {PALETTE.map((c) => (
+              <button
+                key={c.hex}
+                onClick={() => copyColor(c.hex)}
+                className="group flex flex-col rounded-2xl border border-sloth-800 bg-sloth-900/70 p-4 text-left transition hover:border-pride-500/60"
+              >
+                <div className="flex items-center justify-between w-full">
+                  <div className="flex items-center gap-3">
+                    <span
+                      className="h-9 w-9 rounded-xl border border-white/15 shadow-inner"
+                      style={{ backgroundColor: c.hex }}
+                    />
+                    <div>
+                      <div className="text-[11px] uppercase tracking-wider text-sloth-400">
+                        {c.token}
+                      </div>
+                      <div className="font-display text-sm font-bold text-white">{c.name}</div>
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1 rounded-md bg-sloth-950 px-2 py-1 text-xs font-mono text-sloth-300">
+                    {copiedHex === c.hex ? (
+                      <>
+                        <Check className="w-3 h-3 text-envy-300" /> Disalin
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3 h-3 text-sloth-500 group-hover:text-pride-300" />{' '}
+                        {c.hex}
+                      </>
+                    )}
+                  </span>
+                </div>
+                <p className="mt-3 text-xs leading-relaxed text-sloth-400">{c.usage}</p>
+              </button>
+            ))}
+          </div>
+
+          <ArtifactFigure
+            src="/images/ui-kit.png"
+            filename="ui-kit.png"
+            figureLabel="Gambar 8"
+            caption="Sistem desain ui-kit-makelar-v1 (7 Deadly Sins Palette, tipografi Plus Jakarta Sans & Inter, ikon 24px, form fields, upload dropzone, status badges, sidebar bernotifikasi, dan calendar unit cards). Artefak ini menjaga konsistensi visual di seluruh 43 layar prototipe."
+            sourceHint="Halaman Ui Kit Figma"
+            onZoom={setLightbox}
+          />
+
+          <ArtifactFigure
+            src="/images/kalender-reservasi.png"
+            filename="kalender-reservasi.png"
+            figureLabel="Gambar 9"
+            caption="Layar WF-01 / 03 Kalender & Reservasi (Pengelola) yang menampilkan status unit secara real-time beserta sidebar navigasi dengan badge penghitung antrean Review Bukti dan Kerusakan."
+            sourceHint="Halaman Prototype Figma → WF-01 / 03 Kalender & Reservasi"
+            onZoom={setLightbox}
+          />
+
+          {/* Primary Scenario WF-06 */}
+          <div className="mt-12 rounded-2xl border border-pride-500/30 bg-sloth-900/50 p-6">
+            <div className="inline-flex items-center gap-2 rounded-full bg-pride-500/15 px-3 py-1 text-xs font-semibold text-pride-300">
+              <Sparkles className="w-3.5 h-3.5" /> Skenario Utama · WF-06 Bukti Kerja & Review
+            </div>
+            <h3 className="mt-3 font-display text-xl font-bold text-white">
+              Verifikasi Bukti Kebersihan hingga Persetujuan atau Revisi
+            </h3>
+            <ol className="mt-4 space-y-3 text-sm leading-relaxed text-sloth-300 list-decimal list-inside">
+              <li>
+                <strong className="text-white">Langkah 1 (Pegawai — WF-06/01 s/d 03):</strong>{' '}
+                Pegawai membuka <code>Tugas Saya</code>, mencentang checklist kebersihan, dan
+                mengunggah foto sebelum–sesudah melalui dropzone. Status berubah ke{' '}
+                <span className="text-greed-400 font-medium">Menunggu Review</span>.
+              </li>
+              <li>
+                <strong className="text-white">Langkah 2 (Pengelola — WF-06/04 s/d 05):</strong>{' '}
+                Angka badge pada sidebar <code>Review Bukti</code> memandu pengelola membuka detail
+                foto dan checklist dalam satu layar terpusat (lihat Gambar 1).
+              </li>
+              <li>
+                <strong className="text-white">Langkah 3 (Keputusan — WF-06/06 s/d 08):</strong>{' '}
+                Pengelola menekan <code>Setujui Bukti</code> (status menjadi{' '}
+                <span className="text-envy-300 font-medium">Disetujui</span>) atau{' '}
+                <code>Minta Revisi</code> yang mewajibkan pengisian alasan spesifik pada dialog
+                modal agar pegawai tahu persis bagian yang perlu diperbaiki.
+              </li>
+            </ol>
+          </div>
+
+          <ArtifactFigure
+            src="/images/wf06-upload-bukti.png"
+            filename="wf06-upload-bukti.png"
+            figureLabel="Gambar 10"
+            caption="Layar WF-06 / 02 Detail Tugas (Upload Bukti) pada sisi Pegawai untuk menyelesaikan checklist dan mengunggah foto bukti kebersihan sebelum–sesudah."
+            sourceHint="Halaman Prototype Figma → WF-06 / 02 Detail Tugas (Upload Bukti)"
+            onZoom={setLightbox}
+          />
+
+          {/* Live Figma Embed */}
+          <div className="mt-10">
+            <h3 className="mb-3 font-display text-lg font-bold text-white">
+              Pratinjau Prototipe Interaktif (Figma Embed)
+            </h3>
+            <div className="overflow-hidden rounded-2xl border border-sloth-800 bg-sloth-900">
+              <iframe
+                title="Figma Prototype Sewa Properti"
+                className="h-[520px] w-full"
+                src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2FETaCIz0KGL3DYXoekBt5JC%2Fui-kit-makelar-v1%3Fm%3Dauto%26t%3DSq9NI0UIlZFEQZCe-6"
+                allowFullScreen
+              />
+            </div>
+          </div>
+
+          <PhaseBridge
+            from="Prototype"
+            to="Test"
+            text="Setelah seluruh 43 layar high-fidelity terhubung sesuai alur WF-01 s/d WF-07, prototipe dievaluasi secara internal dan disiapkan untuk pengujian langsung bersama pengguna lapangan guna memvalidasi kejelasan label status dan proto-persona Pegawai (P1)."
+          />
+        </section>
+
+        {/* SECTION 6: TEST */}
+        <section id="test" className="scroll-mt-24 py-14 border-b border-sloth-800/80">
+          <SectionHeading
+            number="06"
+            badge="Test"
+            title="Evaluasi, Revisi Desain, dan Rencana Pengujian"
+            subtitle="Transparansi evaluasi internal Before–After serta rancangan skenario Usability Testing & target SUS."
+          />
+
+          <div className="rounded-xl border border-greed-500/30 bg-greed-500/5 p-4 text-sm text-sloth-300">
+            <strong className="text-greed-400">Catatan Transparansi:</strong> Hingga dokumentasi ini
+            disusun, pengujian <em>Usability Testing</em> langsung kepada responden lapangan dan
+            pengukuran skor <em>System Usability Scale (SUS)</em> belum dilaksanakan sehingga tidak
+            ada angka skor yang direkayasa. Bagian ini menyajikan hasil evaluasi internal dari{' '}
+            <em>wireframe</em> ke <em>high-fidelity</em> beserta rencana pengujian terstruktur.
+          </div>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-xl border border-sloth-800 bg-sloth-900/50 p-5">
+              <div className="text-xs font-bold uppercase text-sloth-400">
+                Sebelum Revisi (Wireframe Awal)
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-sloth-400">
+                Status unit dan tugas hanya dibedakan lewat teks monokrom sehingga sulit membedakan
+                unit <em>Tersedia</em>, <em>Menunggu Review</em>, atau <em>Diblokir</em> secara
+                cepat; hierarki tombol Setujui vs Minta Revisi juga belum cukup kontras.
+              </p>
+            </div>
+            <div className="rounded-xl border border-envy-500/30 bg-envy-500/5 p-5">
+              <div className="text-xs font-bold uppercase text-envy-300">
+                Sesudah Revisi (High-Fidelity)
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-sloth-300">
+                Diterapkan <em>status badge</em> semantik (Emerald, Gold, Crimson), badge penghitung
+                antrean di sidebar, pemisahan tombol solid vs outline, serta layar khusus{' '}
+                <em>edge case</em> (Jadwal Bentrok, Unit Diblokir, dan Dialog Minta Revisi).
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 rounded-xl border border-sloth-800 bg-sloth-900/40 p-5">
+            <h3 className="font-display text-base font-bold text-white">
+              Rencana Usability Testing & Perbaikan Usulan
+            </h3>
+            <ul className="mt-3 space-y-2 text-sm text-sloth-300">
+              <li className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-pride-400 mt-0.5" />
+                <span>
+                  <strong>Target Peserta & Metrik:</strong> 5–6 peserta (3 Pengelola, 2–3 Pegawai),
+                  metode <em>think-aloud</em>, target <em>time on task</em> ≤ 90 detik, dan skor{' '}
+                  <code>SUS ≥ 68</code>.
+                </span>
+              </li>
+              <li className="flex gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-pride-400 mt-0.5" />
+                <span>
+                  <strong>Usulan Iterasi Berikutnya:</strong> Adaptasi tampilan{' '}
+                  <em>mobile-first</em> khusus peran Pegawai (<code>390 × 844</code>) serta detail
+                  layar resolusi konflik sinkronisasi OTA (Traveloka/tiket.com).
+                </span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        {/* SECTION 7: REFLEKSI */}
+        <section id="refleksi" className="scroll-mt-24 pt-14">
+          <SectionHeading
+            number="07"
+            badge="Reflection & Outcome"
+            title="Refleksi dan Hasil Akhir"
+            subtitle="Ringkasan hasil rancangan, keputusan desain yang berubah akibat riset, dan arah pengembangan selanjutnya."
+          />
+
+          <div className="space-y-5 text-base leading-relaxed text-sloth-300">
+            <p>
+              Melalui lima tahapan <em>Design Thinking</em>, rancangan{' '}
+              <strong className="text-white">Sewa Properti</strong> menghasilkan{' '}
+              <strong className="text-white">7 modul operasional terpadu (43 layar)</strong> yang
+              ditopang oleh sistem desain <code>ui-kit-makelar-v1</code>. Seluruh siklus—dari
+              pencatatan reservasi anti-bentrok, penugasan pegawai, verifikasi bukti kebersihan,
+              hingga pemblokiran unit rusak—kini terdokumentasi secara transparan.
+            </p>
+
+            <div className="rounded-2xl border border-sloth-800 bg-sloth-900/60 p-6">
+              <h3 className="font-display text-base font-bold text-white">
+                Keputusan Desain yang Berubah Setelah Riset
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-sloth-300">
+                Awalnya konsep aplikasi cenderung mengarah pada katalog pencarian properti untuk
+                calon penyewa. Namun wawancara (R1, R3, R4, R5) membuktikan bahwa akar masalah
+                justru bersumber dari <strong>operasional internal pengelola yang tidak sinkron</strong>
+                . Karena itu, fokus MVP digeser total menjadi aplikasi operasional dua peran dengan
+                fitur wajib verifikasi foto bukti, dialog alasan revisi (<code>WF-06</code>), dan
+                pemblokiran unit rusak di kalender (<code>WF-07</code>).
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="border-t border-sloth-800/80 bg-sloth-950 py-8 text-center text-xs text-sloth-500">
+        <p>
+          © 2026 Mukhlis Eka Saputra (NIM 254311053 · Kelas 3B) — Praktikum Proyek UAS Perancangan
+          UI/UX · TRPL Politeknik Negeri Madiun
+        </p>
+      </footer>
+
+      {/* Lightbox Modal */}
+      {lightbox && (
+        <div
+          onClick={() => setLightbox(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-5xl w-full rounded-2xl border border-sloth-700 bg-sloth-950 p-3 shadow-2xl"
+          >
+            <button
+              onClick={() => setLightbox(null)}
+              className="absolute -top-3 -right-3 flex h-9 w-9 items-center justify-center rounded-full bg-sloth-900 border border-sloth-700 text-white hover:bg-pride-500"
+              aria-label="Tutup"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <img
+              src={lightbox.src}
+              alt="Preview"
+              className="max-h-[80vh] w-full rounded-xl object-contain"
+            />
+            <p className="mt-3 px-2 text-xs text-sloth-300">{lightbox.caption}</p>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
