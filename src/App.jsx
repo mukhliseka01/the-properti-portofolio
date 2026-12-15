@@ -351,11 +351,11 @@ export default function App() {
 
           {/* Hero Figure */}
           <ArtifactFigure
-            src="/images/wf07-detail-kerusakan.jpg"
-            filename="wf07-detail-kerusakan.jpg"
+            src="/images/wf07-lapor-kerusakan.png"
+            filename="wf07-lapor-kerusakan.png"
             figureLabel="Gambar 1"
-            caption="Pratinjau layar high-fidelity WF-07 Detail Kerusakan (KR-008 · Vila Melati) pada tampilan Pengelola untuk menilai apakah kerusakan menghambat penyewaan, mencatat tindak lanjut, dan memblokir unit sebelum terlanjur dipesan penyewa baru."
-            sourceHint="Halaman Prototype Figma → WF-07 Detail Kerusakan (Pengelola)"
+            caption="Pratinjau layar high-fidelity WF-07 Laporkan Kerusakan pada sisi Pegawai (Dina) untuk mendokumentasikan temuan kerusakan di Vila Melati (Kamar utama), mengunggah foto bukti, dan menentukan tingkat keparahan sebelum dikirim ke pengelola."
+            sourceHint="Halaman Prototype Figma → WF-07 Laporkan Kerusakan (Pegawai)"
             onZoom={setLightbox}
           />
         </section>
@@ -962,11 +962,11 @@ export default function App() {
           </div>
 
           <ArtifactFigure
-            src="/images/wf07-lapor-kerusakan.png"
-            filename="wf07-lapor-kerusakan.png"
+            src="/images/wf07-detail-kerusakan.jpg"
+            filename="wf07-detail-kerusakan.jpg"
             figureLabel="Gambar 4"
-            caption="Layar WF-07 Laporkan Kerusakan pada sisi Pegawai (Dina) untuk mendokumentasikan temuan kerusakan di Vila Melati (Kamar utama), mengunggah foto bukti, dan memilih kategori serta perkiraan tingkat keparahan."
-            sourceHint="Halaman Prototype Figma → WF-07 Laporkan Kerusakan (Pegawai)"
+            caption="Layar WF-07 Detail Kerusakan (KR-008 · Vila Melati) pada sisi Pengelola untuk memeriksa foto bukti kerusakan, menentukan apakah kerusakan menghambat penyewaan, mencatat tindak lanjut, dan membuka Detail Unit untuk pemblokiran sementara."
+            sourceHint="Halaman Prototype Figma → WF-07 Detail Kerusakan (Pengelola)"
             onZoom={setLightbox}
           />
 
@@ -1146,7 +1146,7 @@ export default function App() {
             <img
               src={lightbox.src}
               alt="Preview"
-              className="max-h-[80vh] w-full rounded-xl object-contain"
+              className="max-h-[80vh] w-full rounded-xl bg-white object-contain"
             />
             <p className="mt-3 px-2 text-xs text-sloth-300">{lightbox.caption}</p>
           </div>

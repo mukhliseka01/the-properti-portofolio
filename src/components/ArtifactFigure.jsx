@@ -17,7 +17,7 @@ export default function ArtifactFigure({
       {!hasError && src ? (
         <div
           onClick={() => onZoom && onZoom({ src, caption: `${figureLabel}. ${caption}` })}
-          className="group relative overflow-hidden rounded-2xl border border-sloth-800 bg-sloth-900/90 shadow-xl transition hover:border-pride-500/60 cursor-zoom-in"
+          className="group relative overflow-hidden rounded-2xl border border-sloth-800 bg-white shadow-xl transition hover:border-pride-500/60 cursor-zoom-in"
         >
           <img
             src={src}
