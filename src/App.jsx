@@ -461,14 +461,48 @@ export default function App() {
             ))}
           </div>
 
-          <ArtifactFigure
-            src="/images/obs-wawancara.png"
-            filename="obs-wawancara.png"
-            figureLabel="Gambar 2"
-            caption="Ringkasan Observation hasil wawancara dari responden (identitas responden telah disamarkan) yang dikelompokkan ke dalam empat tema utama: Informasi Properti, Keamanan & Kepercayaan, Komunikasi & Koordinasi, serta Dokumen & Pengelolaan. Artefak ini digunakan untuk menyaring keluhan mentah menjadi pola masalah pada tahap Define."
-            sourceHint="Export dari FigJam Board → Bagian 2. Observation (sensor nama asli responden)"
-            onZoom={setLightbox}
-          />
+          {/* Ringkasan 4 Tema Observation (menggantikan placeholder Gambar 2) */}
+          <div className="mt-6 rounded-2xl border border-sloth-800 bg-sloth-900/60 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-display text-sm font-bold text-white">
+                4 Tema Utama Hasil Observation (R1–R5)
+              </h3>
+              <a
+                href="#board-riset"
+                className="text-xs font-medium text-pride-300 hover:text-pride-200 transition"
+              >
+                Lihat detail di Board Riset Lengkap ↓
+              </a>
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {[
+                {
+                  title: 'Informasi Properti',
+                  desc: 'Foto sering berbeda dari kondisi asli, harga tidak tercantum, dan status ketersediaan unit tidak terbarui.',
+                },
+                {
+                  title: 'Keamanan & Kepercayaan',
+                  desc: 'Pemilik menuntut identitas jelas & perjanjian tertulis; penyewa butuh kejelasan status pemilik vs perantara.',
+                },
+                {
+                  title: 'Komunikasi & Koordinasi',
+                  desc: 'Pembatalan mendadak, pemilik lambat membalas, serta jadwal pertemuan agen yang sering berbenturan.',
+                },
+                {
+                  title: 'Dokumen & Pengelolaan',
+                  desc: 'Bukti dan kuitansi terselip di chat WhatsApp; pengelola kesulitan memantau mutu kerja pegawai secara berkala.',
+                },
+              ].map((tema) => (
+                <div
+                  key={tema.title}
+                  className="rounded-xl border border-sloth-800/80 bg-sloth-950/50 p-3.5"
+                >
+                  <div className="text-xs font-semibold text-pride-300">{tema.title}</div>
+                  <p className="mt-1 text-xs leading-relaxed text-sloth-400">{tema.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
 
           <PhaseBridge
             from="Empathize"
@@ -497,22 +531,36 @@ export default function App() {
             Pengelolaan (8).
           </p>
 
-          <ArtifactFigure
-            src="/images/affinity-diagram.png"
-            filename="affinity-diagram.png"
-            figureLabel="Gambar 3"
-            caption="Pengelompokan Affinity Diagram berisi 29 catatan temuan ke dalam empat klaster tema utama. Artefak ini digunakan sebagai dasar penyusunan profil User Persona dan pemetaan prioritas masalah."
-            sourceHint="Export dari FigJam Board → Bagian 3. Affinity Diagram (sensor nama asli responden)"
-            onZoom={setLightbox}
-          />
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { cluster: 'Informasi Properti', count: '7 catatan', focus: 'Akurasi foto, tarif & status unit' },
+              { cluster: 'Keamanan & Kepercayaan', count: '7 catatan', focus: 'Identitas, perjanjian & kuitansi sah' },
+              { cluster: 'Komunikasi & Koordinasi', count: '7 catatan', focus: 'Jadwal survei & pembatalan mendadak' },
+              { cluster: 'Dokumen & Pengelolaan', count: '8 catatan', focus: 'Arsip berkas & laporan kerja pegawai' },
+            ].map((item) => (
+              <div
+                key={item.cluster}
+                className="rounded-xl border border-sloth-800 bg-sloth-900/50 p-3.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-white">{item.cluster}</span>
+                  <span className="rounded-md bg-pride-500/15 px-2 py-0.5 text-[11px] font-medium text-pride-300">
+                    {item.count}
+                  </span>
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-sloth-400">{item.focus}</p>
+              </div>
+            ))}
+          </div>
 
           <div id="user-persona" className="mt-10 scroll-mt-24">
             <h3 className="font-display text-lg font-bold text-white">
               User Persona & Pemisahan Hak Akses
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-sloth-400">
-              Profil persona dan board riset ditampilkan langsung di bawah ini agar dapat dilihat
-              tanpa perlu berpindah halaman.
+              Berdasarkan sintesis wawancara, hak akses sistem dipisahkan secara tegas antara
+              Pengelola (pengambil keputusan) dan Pegawai Lapangan (pelaksana kebersihan &
+              pemeriksaan).
             </p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div className="rounded-xl border border-sloth-800 bg-sloth-900/50 p-5">
@@ -564,22 +612,6 @@ export default function App() {
                 </div>
               </div>
             </div>
-
-            {/* Embedded FigJam User Persona Board */}
-            <div className="mt-6 overflow-hidden rounded-2xl border border-sloth-800 bg-sloth-900 shadow-xl">
-              <div className="flex items-center justify-between border-b border-sloth-800 bg-sloth-950/60 px-4 py-2.5 text-xs text-sloth-400">
-                <span className="font-semibold text-sloth-200">
-                  Board Riset & User Persona (Interaktif)
-                </span>
-                <span>Geser / zoom langsung di area board</span>
-              </div>
-              <iframe
-                title="Board User Persona Sewa Properti"
-                className="h-[520px] w-full"
-                src={FIGJAM_BOARD_EMBED_URL}
-                allowFullScreen
-              />
-            </div>
           </div>
 
           <h3 className="mt-10 font-display text-lg font-bold text-white">
@@ -596,23 +628,114 @@ export default function App() {
             .
           </p>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <ArtifactFigure
-              src="/images/user-journey-map.png"
-              filename="user-journey-map.png"
-              figureLabel="Gambar 5"
-              caption="Peta To-Be User Journey Map 7 tahap beserta titik serah terima status antara Pengelola dan Pegawai."
-              sourceHint="Export dari FigJam Board → Bagian 9. User Journey Map"
-              onZoom={setLightbox}
-            />
-            <ArtifactFigure
-              src="/images/competitive-analysis.png"
-              filename="competitive-analysis.png"
-              figureLabel="Gambar 6"
-              caption="Matriks Competitive Analysis terhadap 5 platform pembanding untuk memvalidasi pembeda produk."
-              sourceHint="Export dari FigJam Board → Bagian 4. Competitive Analysis"
-              onZoom={setLightbox}
-            />
+          {/* Ringkasan Visual To-Be User Journey Map & Competitive Analysis */}
+          <div className="mt-5 grid gap-4 lg:grid-cols-2">
+            <div className="rounded-2xl border border-sloth-800 bg-sloth-900/50 p-5">
+              <div className="text-xs font-semibold uppercase tracking-wider text-pride-300">
+                Alur To-Be User Journey (7 Tahap)
+              </div>
+              <ol className="mt-3 space-y-2 text-xs text-sloth-300">
+                {[
+                  ['1. Kelola Unit & Tarif', 'Pengelola input vila/kamar/tanah'],
+                  ['2. Catat Reservasi', 'Cek kalender bebas bentrok'],
+                  ['3. Tugaskan Pegawai', 'Status: Ditugaskan'],
+                  ['4. Kerjakan Checklist', 'Status: Dikerjakan'],
+                  ['5. Unggah Foto Bukti', 'Status: Menunggu Review'],
+                  ['6. Review & Keputusan', 'Disetujui / Minta Revisi'],
+                  ['7. Siap Huni / Blokir', 'Unit aman dipesan atau diblokir jika rusak'],
+                ].map(([step, desc]) => (
+                  <li key={step} className="flex items-start justify-between gap-3 border-b border-sloth-800/70 pb-1.5 last:border-0 last:pb-0">
+                    <span className="font-semibold text-white">{step}</span>
+                    <span className="text-right text-sloth-400">{desc}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="rounded-2xl border border-sloth-800 bg-sloth-900/50 p-5">
+              <div className="text-xs font-semibold uppercase tracking-wider text-greed-400">
+                Ringkasan Competitive Analysis
+              </div>
+              <div className="mt-3 space-y-2.5 text-xs">
+                {[
+                  {
+                    name: 'Traveloka / tiket.com',
+                    note: 'Kuat di pencarian & booking tamu, namun tidak menyediakan kontrol verifikasi kebersihan internal pegawai.',
+                  },
+                  {
+                    name: 'Rumah123 / Facebook',
+                    note: 'Hanya katalog iklan; status unit sering tidak sinkron dan koordinasi masih manual lewat WhatsApp.',
+                  },
+                  {
+                    name: 'Guesty (PMS Global)',
+                    note: 'Fitur lengkap, tetapi terlalu kompleks dan mahal untuk pengelola properti lokal beraset campuran.',
+                  },
+                  {
+                    name: 'Sewa Properti (Solusi Kami)',
+                    note: 'Ringkas untuk aset campuran (vila, kamar, tanah) dengan kalender anti-bentrok & verifikasi bukti kerja.',
+                    highlight: true,
+                  },
+                ].map((comp) => (
+                  <div
+                    key={comp.name}
+                    className={`rounded-xl border p-2.5 ${
+                      comp.highlight
+                        ? 'border-pride-500/40 bg-pride-900/20'
+                        : 'border-sloth-800/80 bg-sloth-950/50'
+                    }`}
+                  >
+                    <div className={`font-semibold ${comp.highlight ? 'text-pride-300' : 'text-white'}`}>
+                      {comp.name}
+                    </div>
+                    <p className="mt-0.5 leading-relaxed text-sloth-400">{comp.note}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* 1 Pusat Embed Board Riset Lengkap (FigJam) */}
+          <div id="board-riset" className="mt-8 scroll-mt-24">
+            <div className="rounded-2xl border border-pride-500/30 bg-sloth-900/70 p-4 sm:p-5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h3 className="font-display text-base font-bold text-white">
+                    Board Riset Lengkap (FigJam Interaktif)
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-sloth-400">
+                    Seluruh artefak riset—mulai dari Observation, Affinity Diagram, Competitive
+                    Analysis, User Persona, User Journey Map, hingga Matriks Prioritas—tergabung
+                    dalam satu papan interaktif di bawah ini. Geser atau zoom untuk melihat detail
+                    tiap bagian.
+                  </p>
+                </div>
+              </div>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {[
+                  'Observation (R1–R5)',
+                  'Affinity Diagram (29)',
+                  'Competitive Analysis',
+                  'User Persona (M1 & P1)',
+                  'To-Be User Journey Map',
+                  'Prioritization Matrix',
+                ].map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-sloth-700 bg-sloth-950 px-2.5 py-1 text-[11px] font-medium text-sloth-300"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-4 overflow-hidden rounded-xl border border-sloth-800 bg-sloth-950 shadow-xl">
+                <iframe
+                  title="Board Riset Lengkap Sewa Properti"
+                  className="h-[540px] w-full"
+                  src={FIGJAM_BOARD_EMBED_URL}
+                  allowFullScreen
+                />
+              </div>
+            </div>
           </div>
 
           {/* Problem Statement & HMW Highlight */}
@@ -667,14 +790,34 @@ export default function App() {
             </div>
           </div>
 
-          <ArtifactFigure
-            src="/images/prioritization-matrix.png"
-            filename="prioritization-matrix.png"
-            figureLabel="Gambar 7"
-            caption="Pemetaan 45 ide ke dalam kuadran Impact × Effort untuk menetapkan 31 ide MVP (P0) dan menunda fitur sekunder seperti rating/review serta verifikasi wajah."
-            sourceHint="Export dari FigJam Board → Bagian 8. Prioritization Idea (Impact x Effort)"
-            onZoom={setLightbox}
-          />
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border border-sloth-800 bg-sloth-900/40 p-4">
+              <div className="text-xs font-bold uppercase text-greed-400">
+                Fill-Ins & Ditunda · 14 Ide (P1/P2)
+              </div>
+              <p className="mt-1.5 text-sm text-sloth-400">
+                Fitur sekunder seperti rating/review penyewa, verifikasi wajah otomatis, dan
+                analitik lanjutan ditunda agar fokus MVP tetap pada keandalan operasional inti.
+              </p>
+            </div>
+            <div className="flex flex-col justify-between rounded-xl border border-sloth-800 bg-sloth-900/40 p-4">
+              <div>
+                <div className="text-xs font-bold uppercase text-sloth-300">
+                  Dokumentasi Lengkap Matriks
+                </div>
+                <p className="mt-1.5 text-sm text-sloth-400">
+                  Pemetaan penuh 45 ide ke dalam 4 kuadran <em>Impact × Effort</em> tersedia pada
+                  Bagian 8 di Board Riset Lengkap.
+                </p>
+              </div>
+              <a
+                href="#board-riset"
+                className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-pride-300 hover:text-pride-200 transition"
+              >
+                Lihat di Board Riset Lengkap ↑
+              </a>
+            </div>
+          </div>
 
           <h3 className="mt-10 font-display text-lg font-bold text-white">
             Sketsa Desain Awal Individu (I04, I06, I13, I23, I24, I25, I31, I41)
@@ -767,7 +910,7 @@ export default function App() {
           <ArtifactFigure
             src="/images/ui-kit.png"
             filename="ui-kit.png"
-            figureLabel="Gambar 8"
+            figureLabel="Gambar 2"
             caption="Sistem desain ui-kit-makelar-v1 (7 Deadly Sins Palette, tipografi Plus Jakarta Sans & Inter, ikon 24px, form fields, upload dropzone, status badges, sidebar bernotifikasi, dan calendar unit cards). Artefak ini menjaga konsistensi visual di seluruh 43 layar prototipe."
             sourceHint="Halaman Ui Kit Figma"
             onZoom={setLightbox}
@@ -776,7 +919,7 @@ export default function App() {
           <ArtifactFigure
             src="/images/kalender-reservasi.png"
             filename="kalender-reservasi.png"
-            figureLabel="Gambar 9"
+            figureLabel="Gambar 3"
             caption="Layar WF-01 / 03 Kalender & Reservasi (Pengelola) yang menampilkan status unit secara real-time beserta sidebar navigasi dengan badge penghitung antrean Review Bukti dan Kerusakan."
             sourceHint="Halaman Prototype Figma → WF-01 / 03 Kalender & Reservasi"
             onZoom={setLightbox}
@@ -815,7 +958,7 @@ export default function App() {
           <ArtifactFigure
             src="/images/wf06-upload-bukti.png"
             filename="wf06-upload-bukti.png"
-            figureLabel="Gambar 10"
+            figureLabel="Gambar 4"
             caption="Layar WF-06 / 02 Detail Tugas (Upload Bukti) pada sisi Pegawai untuk menyelesaikan checklist dan mengunggah foto bukti kebersihan sebelum–sesudah."
             sourceHint="Halaman Prototype Figma → WF-06 / 02 Detail Tugas (Upload Bukti)"
             onZoom={setLightbox}
