@@ -351,8 +351,8 @@ export default function App() {
 
           {/* Hero Figure */}
           <ArtifactFigure
-            src="/images/wf07-detail-kerusakan.png"
-            filename="wf07-detail-kerusakan.png"
+            src="/images/wf07-detail-kerusakan.jpg"
+            filename="wf07-detail-kerusakan.jpg"
             figureLabel="Gambar 1"
             caption="Pratinjau layar high-fidelity WF-07 Detail Kerusakan (KR-008 · Vila Melati) pada tampilan Pengelola untuk menilai apakah kerusakan menghambat penyewaan, mencatat tindak lanjut, dan memblokir unit sebelum terlanjur dipesan penyewa baru."
             sourceHint="Halaman Prototype Figma → WF-07 Detail Kerusakan (Pengelola)"
