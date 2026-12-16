@@ -254,9 +254,11 @@ export default function App() {
       <header className="sticky top-1 z-40 border-b border-sloth-800/80 bg-sloth-950/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
           <a href="#" className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-pride-500 font-display text-sm font-bold text-white shadow-lg shadow-pride-500/25">
-              TP
-            </span>
+            <img
+              src="/images/logo-the-property.png"
+              alt="Logo The Property"
+              className="h-9 w-9 rounded-lg object-contain shadow-lg shadow-pride-500/20"
+            />
             <div className="leading-tight">
               <div className="font-display text-sm font-bold text-white">The Property</div>
               <div className="text-[11px] text-sloth-400">UI/UX Case Study</div>
