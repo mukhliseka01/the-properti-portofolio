@@ -1093,9 +1093,49 @@ export default function App() {
             </div>
           </div>
 
-          <div className="reveal reveal-delay-2 mt-6 rounded-xl border border-sloth-800 bg-sloth-900/40 p-5">
+          {/* Perbaikan Prioritas dari Temuan Evaluasi */}
+          <div className="reveal reveal-delay-2 mt-6 rounded-2xl border border-pride-500/35 bg-pride-900/15 p-5 sm:p-6">
+            <div className="inline-flex items-center gap-2 rounded-full bg-pride-500/20 px-3 py-1 text-xs font-semibold text-pride-300">
+              <Sparkles className="w-3.5 h-3.5" /> Perbaikan Prioritas · Halaman Detail Reservasi
+            </div>
+            <h3 className="mt-3 font-display text-base font-bold text-white">
+              Penambahan Informasi Penanggung Jawab Unit pada Kolom Tugas Terkait
+            </h3>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3 text-sm">
+              <div className="rounded-xl border border-sloth-800/80 bg-sloth-950/60 p-3.5">
+                <div className="text-xs font-semibold uppercase tracking-wider text-wrath-400">
+                  Temuan / Masalah
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-sloth-300">
+                  Pada halaman <strong>Detail Reservasi</strong>, belum ada informasi mengenai siapa
+                  penanggung jawab untuk unit yang sedang dipesan.
+                </p>
+              </div>
+              <div className="rounded-xl border border-sloth-800/80 bg-sloth-950/60 p-3.5">
+                <div className="text-xs font-semibold uppercase tracking-wider text-pride-300">
+                  Bagian yang Diperbaiki
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-sloth-300">
+                  Menambahkan informasi <strong>nama penanggung jawab properti</strong> di bagian
+                  bawah kolom <strong>Tugas terkait</strong>.
+                </p>
+              </div>
+              <div className="rounded-xl border border-sloth-800/80 bg-sloth-950/60 p-3.5">
+                <div className="text-xs font-semibold uppercase tracking-wider text-envy-300">
+                  Manfaat bagi Pengguna
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-sloth-300">
+                  Memudahkan koordinasi operasional bagi pengelola sehingga saat persiapan{' '}
+                  <em>check-in</em> atau muncul kendala pada unit, pengguna langsung tahu siapa yang
+                  harus dihubungi.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="reveal reveal-delay-3 mt-6 rounded-xl border border-sloth-800 bg-sloth-900/40 p-5">
             <h3 className="font-display text-base font-bold text-white">
-              Rencana Usability Testing & Perbaikan Usulan
+              Rencana Usability Testing & Iterasi Lanjutan
             </h3>
             <ul className="mt-3 space-y-2 text-sm text-sloth-300">
               <li className="flex gap-2">
