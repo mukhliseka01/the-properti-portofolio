@@ -390,6 +390,28 @@ export default function App() {
               campuran (vila, kamar/kos, tanah) harian maupun bulanan—menyatukan kepastian jadwal
               sewa dengan bukti kesiapan unit di lapangan.
             </p>
+            <div className="grid gap-3 pt-1 sm:grid-cols-2 text-sm">
+              <div className="rounded-xl border border-wrath-500/25 bg-wrath-500/5 p-4">
+                <div className="text-xs font-bold uppercase tracking-wider text-wrath-400">
+                  Masalah Awal
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-sloth-300">
+                  Pencatatan jadwal sewa, penugasan kebersihan, dan laporan kerusakan masih manual
+                  di chat sehingga sering terjadi bentrok jadwal, dokumen tercecer, dan unit rusak
+                  terlanjur dipesan.
+                </p>
+              </div>
+              <div className="rounded-xl border border-envy-500/25 bg-envy-500/5 p-4">
+                <div className="text-xs font-bold uppercase tracking-wider text-envy-300">
+                  Tujuan Perancangan
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-sloth-300">
+                  Menyediakan satu ruang operasional dua peran agar pengelola mudah memantau
+                  kalender bebas bentrok, memverifikasi bukti kerja pegawai, dan memblokir unit
+                  bermasalah secara cepat.
+                </p>
+              </div>
+            </div>
           </div>
 
           <div className="reveal reveal-delay-1 mt-6 grid gap-4 sm:grid-cols-2">
@@ -1045,14 +1067,26 @@ export default function App() {
 
           {/* Live Interactive Prototype Embed */}
           <div id="live-prototype" className="reveal mt-12 scroll-mt-24">
-            <div className="mb-3">
-              <h3 className="font-display text-lg font-bold text-white">
-                Coba Prototipe Interaktif Langsung
-              </h3>
-              <p className="mt-1 text-xs text-sloth-400">
-                Klik langsung elemen di layar prototipe atau gunakan sidebar kiri untuk mencoba
-                seluruh alur kerja (WF-01 s/d WF-07) langsung di portofolio ini.
-              </p>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="font-display text-lg font-bold text-white">
+                  Coba Prototipe Interaktif Langsung
+                </h3>
+                <p className="mt-1 text-xs text-sloth-400">
+                  Klik langsung elemen di layar prototipe atau gunakan sidebar kiri untuk mencoba
+                  seluruh alur kerja (WF-01 s/d WF-07) langsung di portofolio ini.
+                </p>
+              </div>
+              <a
+                href={FIGMA_PROTOTYPE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-pride-500/40 bg-pride-500/15 px-3.5 py-2 text-xs font-semibold text-pride-300 transition hover:bg-pride-500 hover:text-white"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                Tautan Prototipe Figma
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
             </div>
             <div className="overflow-hidden rounded-2xl border border-sloth-800 bg-sloth-900 shadow-xl">
               <iframe
@@ -1082,9 +1116,10 @@ export default function App() {
 
           <div className="reveal rounded-xl border border-envy-500/30 bg-envy-500/5 p-4 text-sm text-sloth-300">
             <strong className="text-envy-300">Ringkasan Pengujian:</strong> Uji coba prototipe
-            interaktif telah dilakukan langsung kepada <strong>3 peserta</strong> (2 peserta pada
+            interaktif dilakukan dengan metode <em>observasi langsung</em> kepada{' '}
+            <strong>3 peserta mahasiswa (simulasi peran pengelola & pegawai)</strong>—2 peserta pada
             alur <em>Laporan Kerusakan · WF-07</em> dan 1 peserta pada alur{' '}
-            <em>Penugasan · WF-05</em>). Ketiga peserta menilai alur sudah sesuai dan menyetujuinya,
+            <em>Penugasan · WF-05</em>. Ketiga peserta menilai alur sudah sesuai dan menyetujuinya,
             disertai satu usulan perbaikan prioritas pada halaman <em>Detail Reservasi</em>.
           </div>
 
@@ -1197,8 +1232,13 @@ export default function App() {
 
           {/* Perbaikan Prioritas dari Temuan Evaluasi */}
           <div className="reveal reveal-delay-2 mt-6 rounded-2xl border border-pride-500/35 bg-pride-900/15 p-5 sm:p-6">
-            <div className="inline-flex items-center gap-2 rounded-full bg-pride-500/20 px-3 py-1 text-xs font-semibold text-pride-300">
-              <Sparkles className="w-3.5 h-3.5" /> Perbaikan Prioritas · Halaman Detail Reservasi
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-2 rounded-full bg-pride-500/20 px-3 py-1 text-xs font-semibold text-pride-300">
+                <Sparkles className="w-3.5 h-3.5" /> Perbaikan Prioritas · Halaman Detail Reservasi
+              </span>
+              <span className="inline-flex items-center rounded-full border border-greed-500/40 bg-greed-500/15 px-2.5 py-1 text-[11px] font-semibold text-greed-400">
+                Status: Usulan Perbaikan
+              </span>
             </div>
             <h3 className="mt-3 font-display text-base font-bold text-white">
               Penambahan Informasi Penanggung Jawab Unit pada Kolom Tugas Terkait
@@ -1288,6 +1328,29 @@ export default function App() {
                 verifikasi bukti (<code>WF-06</code>) dan pemblokiran unit rusak (<code>WF-07</code>)
                 menjadi inti MVP.
               </p>
+            </div>
+
+            <div className="reveal reveal-delay-2 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl border border-sloth-800 bg-sloth-900/50 p-5">
+                <h3 className="font-display text-sm font-bold text-pride-300">
+                  Pelajaran yang Diperoleh
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-sloth-300">
+                  Riset pengguna nyata mencegah tim membangun fitur yang salah sasaran, sementara
+                  pemisahan hak akses sejak tahap persona membuat tampilan tiap peran jauh lebih
+                  fokus dan minim kesalahan operasional.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-sloth-800 bg-sloth-900/50 p-5">
+                <h3 className="font-display text-sm font-bold text-greed-400">
+                  Aspek yang Dapat Dikembangkan
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-sloth-300">
+                  Penerapan usulan nama penanggung jawab pada <em>Detail Reservasi</em>, adaptasi
+                  versi <em>mobile-first</em> khusus pegawai lapangan, integrasi sinkronisasi OTA,
+                  serta pengukuran skor SUS bersama pengelola properti nyata.
+                </p>
+              </div>
             </div>
           </div>
         </section>
