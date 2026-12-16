@@ -28,7 +28,7 @@ const FIGMA_DESIGN_URL =
 const FIGMA_DESIGN_EMBED_URL = `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(FIGMA_DESIGN_URL)}`
 
 const FIGJAM_BOARD_URL =
-  'https://www.figma.com/board/qanUOl4nmKp2YRQVXMPiJe/User-Persona?t=cYnc2jRw1nibfnES-6'
+  'https://www.figma.com/design/sJJZNl2IMuC8x4w25Sdbtk/user-persona?t=lnYVvqHdDAKAjGnj-1'
 
 const FIGJAM_BOARD_EMBED_URL = `https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(FIGJAM_BOARD_URL)}`
 
@@ -859,6 +859,55 @@ export default function App() {
             title="Merancang Prototipe & Sistem Desain"
             subtitle="Information Architecture, UI Kit '7 Deadly Sins Palette', 43 layar interaktif (WF-01 s/d WF-07), dan bedah skenario utama WF-07."
           />
+
+          {/* Information Architecture Ringkas (Sesuai Menu Nyata di Prototipe) */}
+          <div className="reveal mb-10 rounded-2xl border border-sloth-800 bg-sloth-900/50 p-5">
+            <h3 className="font-display text-base font-bold text-white">
+              Information Architecture — Pemisahan Navigasi Dua Peran
+            </h3>
+            <p className="mt-1 text-xs text-sloth-400">
+              Struktur menu disusun berdasarkan hak akses M1 (Pengelola) dan P1 (Pegawai) agar
+              setiap peran hanya melihat aksi yang relevan.
+            </p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-xl border border-pride-500/30 bg-sloth-950/60 p-4">
+                <div className="text-xs font-semibold uppercase tracking-wider text-pride-300">
+                  Peran Pengelola (5 Menu Utama)
+                </div>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {[
+                    'Kalender & Reservasi',
+                    'Unit Sewa',
+                    'Pegawai & Tugas',
+                    'Review Bukti',
+                    'Kerusakan',
+                  ].map((menu) => (
+                    <span
+                      key={menu}
+                      className="rounded-md bg-pride-500/15 border border-pride-500/30 px-2.5 py-1 text-xs text-pride-200"
+                    >
+                      {menu}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="rounded-xl border border-greed-500/30 bg-sloth-950/60 p-4">
+                <div className="text-xs font-semibold uppercase tracking-wider text-greed-400">
+                  Peran Pegawai (2 Menu Fokus)
+                </div>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {['Tugas Saya', 'Laporkan Kerusakan'].map((menu) => (
+                    <span
+                      key={menu}
+                      className="rounded-md bg-greed-500/15 border border-greed-500/30 px-2.5 py-1 text-xs text-greed-300"
+                    >
+                      {menu}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
 
           {/* Interactive 7 Deadly Sins Palette */}
           <div className="reveal">
