@@ -1062,12 +1062,57 @@ export default function App() {
             subtitle="Transparansi evaluasi internal Before–After serta rancangan skenario Usability Testing & target SUS."
           />
 
-          <div className="reveal rounded-xl border border-greed-500/30 bg-greed-500/5 p-4 text-sm text-sloth-300">
-            <strong className="text-greed-400">Catatan Transparansi:</strong> Hingga dokumentasi ini
-            disusun, pengujian <em>Usability Testing</em> langsung kepada responden lapangan dan
-            pengukuran skor <em>System Usability Scale (SUS)</em> belum dilaksanakan sehingga tidak
-            ada angka skor yang direkayasa. Bagian ini menyajikan hasil evaluasi internal dari{' '}
-            <em>wireframe</em> ke <em>high-fidelity</em> beserta rencana pengujian terstruktur.
+          <div className="reveal rounded-xl border border-envy-500/30 bg-envy-500/5 p-4 text-sm text-sloth-300">
+            <strong className="text-envy-300">Catatan Evaluasi & Pengujian:</strong> Pengujian{' '}
+            <em>Usability Testing</em> awal terhadap prototipe interaktif telah dilaksanakan
+            secara langsung untuk memvalidasi kejelasan alur kerja dan menemukan titik perbaikan
+            prioritas (seperti pada halaman <em>Detail Reservasi</em>). Adapun pengukuran skor
+            kuantitatif <em>System Usability Scale (SUS)</em> dengan skala responden lapangan lebih
+            luas direncanakan pada tahap iterasi berikutnya.
+          </div>
+
+          {/* Dokumentasi Usability Testing */}
+          <div className="reveal reveal-delay-1 mt-6 grid gap-6 items-center rounded-2xl border border-sloth-800 bg-sloth-900/50 p-5 sm:grid-cols-12">
+            <div className="sm:col-span-5">
+              <div
+                onClick={() =>
+                  setLightbox({
+                    src: '/images/dokumentasi-usability.jpg',
+                    caption:
+                      'Gambar 5. Dokumentasi sesi Usability Testing prototipe interaktif Sewa Properti bersama pengguna untuk mengevaluasi kejelasan alur dan menggali temuan perbaikan.',
+                  })
+                }
+                className="group relative overflow-hidden rounded-xl border border-sloth-700 bg-sloth-950 shadow-lg cursor-zoom-in transition hover:border-pride-500/60"
+              >
+                <img
+                  src="/images/dokumentasi-usability.jpg"
+                  alt="Dokumentasi Usability Testing Sewa Properti"
+                  className="w-full max-h-[380px] object-cover object-top transition duration-300 group-hover:scale-[1.02]"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <div className="sm:col-span-7 space-y-3">
+              <div className="inline-flex items-center gap-2 rounded-full bg-pride-500/15 border border-pride-500/30 px-3 py-1 text-xs font-semibold text-pride-300">
+                Gambar 5 · Dokumentasi Usability Testing
+              </div>
+              <h3 className="font-display text-lg font-bold text-white">
+                Sesi Uji Coba Prototipe Interaktif Bersama Pengguna
+              </h3>
+              <p className="text-sm leading-relaxed text-sloth-300">
+                Pengguna mencoba langsung prototipe interaktif <strong>Sewa Properti</strong>{' '}
+                melalui perangkat laptop sambil diamati alur navigasi, pemahaman label status, serta
+                kendala yang ditemui selama menjalankan skenario operasional.
+              </p>
+              <p className="text-xs leading-relaxed text-sloth-400">
+                Dari sesi pengujian ini ditemukan kebutuhan penting pada halaman{' '}
+                <strong className="text-sloth-200">Detail Reservasi</strong> agar menampilkan nama
+                penanggung jawab unit secara langsung di bawah kolom <em>Tugas terkait</em>.
+                <span className="block mt-1.5 text-pride-300">
+                  Klik foto untuk memperbesar tampilan.
+                </span>
+              </p>
+            </div>
           </div>
 
           <div className="reveal reveal-delay-1 mt-6 grid gap-4 sm:grid-cols-2">
