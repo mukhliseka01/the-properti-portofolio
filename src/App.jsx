@@ -47,27 +47,27 @@ const TEAM_MEMBERS = [
     name: 'Mukhlis Eka Saputra',
     nim: '254311053',
     highlight: true,
-    role: 'Mewawancarai responden agen/pengelola properti (R5) pada tahap Empathize, menyusun analisis riset & ideasi kelompok, membuat 8 sketsa desain ide prioritas (I04, I06, I13, I23, I24, I25, I31, I41), serta secara individu merancang sistem desain ui-kit-makelar-v1 (7 Deadly Sins Palette) dan prototipe interaktif 7 alur kerja (43 layar, fokus skenario utama WF-06).',
+    role: 'Wawancara agen/pengelola (R5), riset & ideasi kelompok, 8 sketsa prioritas, sistem desain ui-kit-makelar-v1, serta prototipe interaktif 7 alur kerja (43 layar, fokus WF-07).',
   },
   {
     name: 'Royyan Azka Ramadhana',
     nim: '254311045',
-    role: 'Mewawancarai responden pemilik properti pada tahap Empathize, mengolah sintesis masalah & ideasi kelompok, membuat sketsa ide prioritas I12, serta merancang sistem desain dan prototipe interaktif individu (fokus WF-05).',
+    role: 'Wawancara pemilik properti, sintesis masalah & ideasi kelompok, sketsa I12, serta prototipe individu fokus WF-05.',
   },
   {
     name: 'Muhammad Istianto Ilham',
     nim: '254311054',
-    role: 'Berkontribusi dalam pengolahan temuan riset, pemetaan masalah, ideasi, dan struktur navigasi kelompok, serta berfokus mengembangkan desain pada alur Kalender & Reservasi.',
+    role: 'Pengolahan riset, ideasi, struktur navigasi kelompok, dan pengembangan alur Kalender & Reservasi.',
   },
   {
     name: 'Octha Fitrian Auliya Mustain',
     nim: '254311048',
-    role: 'Melakukan wawancara dengan responden pemilik properti bersama Royyan serta wawancara tambahan dengan calon/mantan penyewa, lalu menyusun pemetaan temuan riset dan ideasi kelompok.',
+    role: 'Wawancara pemilik & penyewa properti, pemetaan temuan riset, dan ideasi kelompok.',
   },
   {
     name: 'Willman Tegar Pradana',
     nim: '254311049',
-    role: 'Mewawancarai responden calon penyewa serta berkontribusi dalam pengelompokan temuan Affinity Diagram, perumusan masalah, dan diskusi ideasi kelompok.',
+    role: 'Wawancara calon penyewa, penyusunan Affinity Diagram, perumusan masalah, dan ideasi kelompok.',
   },
 ]
 
@@ -77,35 +77,35 @@ const RESPONDENTS = [
     role: 'Pemilik Properti',
     ratio: '13/23 terjawab',
     summary:
-      'Mempromosikan properti lewat iklan dan tawaran langsung; pernah mengalami pembatalan mendadak pasca-booking dan kekosongan unit 5 bulan–1 tahun. Menuntut identitas jelas, perjanjian tertulis, dan laporan berkala saat dibantu pegawai.',
+      'Sering alami pembatalan mendadak dan unit kosong lama; butuh identitas jelas, perjanjian tertulis, serta laporan kerja pegawai.',
   },
   {
     code: 'R2',
     role: 'Pemilik Lahan',
     ratio: '10/23 terjawab',
     summary:
-      'Menyewakan lahan pertanian dengan perjanjian dua rangkap bermeterai; sesekali dibantu kerabat saat sibuk, namun kadang kesulitan menemui penyewa secara langsung.',
+      'Menyewakan lahan dengan perjanjian bermeterai; kadang sulit bertemu penyewa langsung saat sibuk.',
   },
   {
     code: 'R3',
     role: 'Calon Penyewa Lokal',
     ratio: '14/18 terjawab',
     summary:
-      'Mencari properti dengan berkeliling atau dibantu keluarga via Facebook. Sering menemukan foto berbeda dari aslinya, harga tidak tercantum, unit sudah terisi saat didatangi, dan pernah kehilangan dokumen di WhatsApp.',
+      'Foto sering berbeda dari asli, harga tidak jelas, unit sudah terisi saat didatangi, dan dokumen terselip di WhatsApp.',
   },
   {
     code: 'R4',
     role: 'Calon Penyewa Perantau',
     ratio: '8/18 terjawab',
     summary:
-      'Mencari kamar lewat aplikasi kos dan media sosial. Sulit menyaring harga/fasilitas/lokasi, pemilik lambat membalas, serta membutuhkan kejelasan status kontak (pemilik vs perantara) dan kuitansi sah.',
+      'Sulit menyaring harga/fasilitas, pemilik lambat membalas, dan butuh kejelasan kontak serta kuitansi sah.',
   },
   {
     code: 'R5',
     role: 'Agen / Pengelola Properti',
     ratio: '15/19 terjawab',
     summary:
-      'Menangani beberapa properti klien, melaporkan kondisi unit lewat foto/video, dan mengarsipkan berkas per properti. Kendala terbesarnya adalah jadwal pertemuan yang mendadak berubah dan saling berbenturan.',
+      'Mengelola banyak unit klien dengan laporan foto/video; kendala utama pada jadwal pertemuan yang sering bentrok.',
   },
 ]
 
@@ -114,31 +114,31 @@ const PALETTE = [
     token: 'Primary',
     name: 'Pride — Violet',
     hex: '#6F35C9',
-    usage: 'Otoritas & kendali pemilik: tombol CTA utama, active state navigasi, headline, dan ikon.',
+    usage: 'CTA utama, active state navigasi, headline, dan ikon.',
   },
   {
     token: 'Neutral',
     name: 'Sloth — Slate',
     hex: '#0F172A',
-    usage: 'Ruang visual tenang & minim distraksi pada kanvas dark mode, tabel jadwal, kalender, dan formulir.',
+    usage: 'Kanvas dark mode, tabel jadwal, kalender, dan formulir.',
   },
   {
     token: 'Secondary',
     name: 'Greed — Gold',
     hex: '#E5A91D',
-    usage: 'Penanda nilai aset dan status transisi: Menunggu Review, Perlu Revisi, Dalam Perbaikan.',
+    usage: 'Status transisi: Menunggu Review, Perlu Revisi, Dalam Perbaikan.',
   },
   {
     token: 'Accent',
     name: 'Wrath — Crimson',
     hex: '#D62828',
-    usage: 'Sinyal urgensi tinggi: validasi error (login gagal, jadwal bentrok), laporan kerusakan, aksi hapus.',
+    usage: 'Urgensi tinggi: error validasi, jadwal bentrok, laporan kerusakan, hapus.',
   },
   {
     token: 'Semantic Success',
     name: 'Envy — Emerald',
     hex: '#16A34A',
-    usage: 'Status positif: slot kalender Tersedia, bukti kerja Disetujui, pegawai Aktif, unit Siap Huni.',
+    usage: 'Status positif: Tersedia, Disetujui, Aktif, dan Siap Huni.',
   },
 ]
 
@@ -255,10 +255,10 @@ export default function App() {
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
           <a href="#" className="flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-pride-500 font-display text-sm font-bold text-white shadow-lg shadow-pride-500/25">
-              SP
+              TP
             </span>
             <div className="leading-tight">
-              <div className="font-display text-sm font-bold text-white">Sewa Properti</div>
+              <div className="font-display text-sm font-bold text-white">The Property</div>
               <div className="text-[11px] text-sloth-400">UI/UX Case Study</div>
             </div>
           </a>
@@ -320,14 +320,13 @@ export default function App() {
           </div>
 
           <h1 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
-            SEWA PROPERTI — Merancang Sistem Operasional Sewa Properti, Verifikasi Bukti
+            THE PROPERTY — Merancang Sistem Operasional Sewa Properti, Verifikasi Bukti
             Kebersihan, dan Kesiapan Unit
           </h1>
 
           <p className="mt-5 text-lg leading-relaxed text-sloth-400">
-            Studi kasus UI/UX tentang bagaimana pengelola mengatur aset campuran (vila, kamar, dan
-            tanah), memantau mutu pekerjaan pegawai lewat bukti terverifikasi, serta menjaga
-            kesiapan unit tetap terkendali tanpa jadwal bentrok.
+            Studi kasus UI/UX aplikasi operasional untuk mengelola aset sewa campuran (vila, kamar,
+            tanah), memverifikasi bukti kerja pegawai, dan mencegah jadwal bentrok.
           </p>
 
           {/* Academic Identity Card */}
@@ -379,17 +378,15 @@ export default function App() {
             number="01"
             badge="Project Overview"
             title="Profil Proyek"
-            subtitle="Gambaran produk, pengguna sasaran, masalah awal, tujuan perancangan, serta pembagian peran kelompok."
+            subtitle="Gambaran produk, dua peran pengguna utama, dan pembagian kontribusi tim."
           />
 
           <div className="reveal space-y-4 text-base leading-relaxed text-sloth-300">
             <p>
-              <strong className="text-white">Sewa Properti</strong> adalah rancangan aplikasi web
-              operasional (<code className="text-pride-300">1440 × 960</code>) untuk membantu
-              pengelolaan aset sewa campuran—vila, kamar/kos, dan tanah—baik dengan skema harian
-              maupun bulanan. Fokus utamanya adalah menyatukan kepastian jadwal sewa dengan
-              pembuktian mutu kerja lapangan agar unit yang bermasalah tidak terlanjur dipesan oleh
-              penyewa baru.
+              <strong className="text-white">The Property</strong> adalah aplikasi web operasional
+              (<code className="text-pride-300">1440 × 960</code>) untuk mengelola aset sewa
+              campuran (vila, kamar/kos, tanah) harian maupun bulanan—menyatukan kepastian jadwal
+              sewa dengan bukti kesiapan unit di lapangan.
             </p>
           </div>
 
@@ -399,9 +396,8 @@ export default function App() {
                 <ShieldCheck className="w-4 h-4" /> Pengelola / Pemilik Properti
               </div>
               <p className="text-sm leading-relaxed text-sloth-400">
-                Mengelola data unit & tarif, memantau kalender ketersediaan, mencatat reservasi
-                bebas bentrok, menugaskan pegawai, meninjau bukti kebersihan (setujui/revisi), serta
-                memblokir unit apabila ditemukan kerusakan.
+                Mengelola unit & tarif, memantau kalender bebas bentrok, menugaskan pegawai,
+                meninjau bukti kebersihan, serta memblokir unit yang rusak.
               </p>
             </div>
             <div className="rounded-2xl border border-sloth-800 bg-sloth-900/60 p-5">
@@ -409,9 +405,8 @@ export default function App() {
                 <Users className="w-4 h-4" /> Pegawai Lapangan (Kebersihan & Pemeriksaan)
               </div>
               <p className="text-sm leading-relaxed text-sloth-400">
-                Menerima daftar tugas, mengerjakan checklist standar kebersihan, mengunggah foto
-                bukti kerja sebelum–sesudah, melaporkan kerusakan di lapangan, dan menindaklanjuti
-                catatan revisi dari pengelola.
+                Mengerjakan checklist tugas, mengunggah foto bukti kebersihan, melaporkan
+                kerusakan, dan menindaklanjuti catatan revisi.
               </p>
             </div>
           </div>
@@ -449,14 +444,12 @@ export default function App() {
             number="02"
             badge="Empathize"
             title="Memahami Pengguna"
-            subtitle="Wawancara mendalam semi-terstruktur (4–7 Oktober 2026) terhadap 5 responden dengan total 101 pertanyaan (60 terjawab)."
+            subtitle="Wawancara mendalam terhadap 5 responden (R1–R5) dengan 60 dari 101 pertanyaan terjawab."
           />
 
           <p className="reveal text-base leading-relaxed text-sloth-300">
-            Demi menjaga privasi sesuai ketentuan etika riset, identitas seluruh responden disamarkan
-            menjadi kode <code className="text-pride-300">R1</code> hingga{' '}
-            <code className="text-pride-300">R5</code>. Setiap wawancara diparafrasakan dan
-            diringkas ke dalam kartu <em>Observation</em> lintas 4 tema utama.
+            Identitas responden disamarkan menjadi <code className="text-pride-300">R1–R5</code>{' '}
+            dan dirangkum ke dalam 4 tema utama <em>Observation</em>:
           </p>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -524,7 +517,7 @@ export default function App() {
           <PhaseBridge
             from="Empathize"
             to="Define"
-            text="Wawancara membuktikan bahwa kekecewaan penyewa (informasi tidak akurat, unit sudah terisi, dokumen hilang di WhatsApp) berakar dari operasional internal pengelola yang masih manual dan terpisah-pisah. Temuan ini mengarahkan kami untuk menyusun ulang alur kerja internal pengelola dan pegawai di tahap Define."
+            text="Keluhan penyewa berakar dari operasional internal pengelola yang masih manual—menjadi fokus perumusan masalah di tahap Define."
           />
         </section>
 
@@ -534,19 +527,16 @@ export default function App() {
             number="03"
             badge="Define"
             title="Merumuskan Masalah"
-            subtitle="Sintesis 29 temuan Affinity Diagram, pemisahan hak akses User Persona, To-Be User Journey Map, Competitive Analysis, hingga Problem Statement & HMW."
+            subtitle="Sintesis 29 temuan Affinity Diagram, User Persona, Journey Map, Competitive Analysis, dan HMW-04."
           />
 
           <div className="reveal">
             <h3 className="font-display text-lg font-bold text-white">Affinity Mapping</h3>
             <p className="mt-2 text-sm leading-relaxed text-sloth-300">
-              Seluruh temuan wawancara dipecah menjadi <strong>29 catatan</strong> berlabel{' '}
-              <code className="text-pride-300">[MASALAH]</code>,{' '}
-              <code className="text-pride-300">[KEBUTUHAN]</code>,{' '}
-              <code className="text-pride-300">[PRAKTIK]</code>, dan{' '}
-              <code className="text-pride-300">[KONTEKS]</code> dalam 4 klaster: Informasi Properti
-              (7), Keamanan & Kepercayaan (7), Komunikasi & Koordinasi (7), serta Dokumen &
-              Pengelolaan (8).
+              <strong>29 catatan temuan</strong> (<code className="text-pride-300">MASALAH</code>,{' '}
+              <code className="text-pride-300">KEBUTUHAN</code>,{' '}
+              <code className="text-pride-300">PRAKTIK</code>,{' '}
+              <code className="text-pride-300">KONTEKS</code>) dikelompokkan ke dalam 4 klaster:
             </p>
           </div>
 
@@ -576,11 +566,6 @@ export default function App() {
             <h3 className="font-display text-lg font-bold text-white">
               User Persona & Pemisahan Hak Akses
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-sloth-400">
-              Berdasarkan sintesis wawancara, hak akses sistem dipisahkan secara tegas antara
-              Pengelola (pengambil keputusan) dan Pegawai Lapangan (pelaksana kebersihan &
-              pemeriksaan).
-            </p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div className="rounded-xl border border-sloth-800 bg-sloth-900/50 p-5">
                 <div className="text-xs font-semibold uppercase text-pride-400">
@@ -590,8 +575,8 @@ export default function App() {
                   Pengelola Sewa Properti
                 </div>
                 <p className="mt-2 text-sm text-sloth-400">
-                  Membutuhkan kalender per unit, daftar tugas pegawai, foto sebelum–sesudah, daftar
-                  kerusakan, dan sinkronisasi OTA.
+                  Butuh kalender per unit, penugasan pegawai, review foto bukti, dan daftar
+                  kerusakan.
                 </p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {['Kelola Unit & Tarif', 'Catat Reservasi', 'Review Bukti', 'Blokir Unit'].map(
@@ -614,8 +599,8 @@ export default function App() {
                   Pegawai Kebersihan & Pemeriksaan
                 </div>
                 <p className="mt-2 text-sm text-sloth-400">
-                  Membutuhkan daftar tugas, checklist, unggah foto bukti, lapor kerusakan, dan
-                  alasan revisi. Tidak dapat menyetujui kesiapan unit maupun mengubah tarif/booking.
+                  Fokus pada checklist tugas, unggah foto bukti, dan lapor kerusakan (tanpa akses
+                  ubah tarif/booking).
                 </p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {['Daftar Tugas', 'Checklist Kebersihan', 'Upload Foto Bukti', 'Lapor Kerusakan'].map(
@@ -638,14 +623,11 @@ export default function App() {
               User Journey Map & Competitive Analysis
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-sloth-300">
-              <em>To-Be User Journey Map</em> memetakan 7 tahap operasional Pengelola dan Pegawai
-              dengan status serah terima eksplisit (<code className="text-greed-400">Ditugaskan</code>{' '}
-              → <code className="text-greed-400">Dikerjakan</code> →{' '}
+              Alur serah terima 7 tahap (<code className="text-greed-400">Ditugaskan</code> →{' '}
+              <code className="text-greed-400">Dikerjakan</code> →{' '}
               <code className="text-greed-400">Menunggu Review</code> →{' '}
-              <code className="text-envy-300">Disetujui</code>). Sementara <em>Competitive Analysis</em>{' '}
-              terhadap Traveloka, tiket.com, Rumah123, Guesty, dan Facebook menunjukkan celah solusi
-              berupa <strong>alur operasional ringkas khusus pengelola lokal beraset campuran</strong>
-              .
+              <code className="text-envy-300">Disetujui</code>) dan pemetaan posisi produk terhadap
+              kompetitor:
             </p>
           </div>
 
@@ -692,7 +674,7 @@ export default function App() {
                     note: 'Fitur lengkap, tetapi terlalu kompleks dan mahal untuk pengelola properti lokal beraset campuran.',
                   },
                   {
-                    name: 'Sewa Properti (Solusi Kami)',
+                    name: 'The Property (Solusi Kami)',
                     note: 'Ringkas untuk aset campuran (vila, kamar, tanah) dengan kalender anti-bentrok & verifikasi bukti kerja.',
                     highlight: true,
                   },
@@ -724,10 +706,7 @@ export default function App() {
                     Board Riset Lengkap (FigJam Interaktif)
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-sloth-400">
-                    Seluruh artefak riset—mulai dari Observation, Affinity Diagram, Competitive
-                    Analysis, User Persona, User Journey Map, hingga Matriks Prioritas—tergabung
-                    dalam satu papan interaktif di bawah ini. Geser atau zoom untuk melihat detail
-                    tiap bagian.
+                    Geser atau zoom untuk melihat seluruh artefak riset di dalam satu papan FigJam:
                   </p>
                 </div>
               </div>
@@ -765,22 +744,19 @@ export default function App() {
               Fokus Masalah Utama (PS-04 & HMW-04)
             </p>
             <p className="mt-2 text-base font-medium text-white">
-              “Pengelola properti sewa membutuhkan alur pelaporan kerusakan yang terstruktur dan
-              terhubung dengan status ketersediaan unit, karena laporan kerusakan yang hanya dikirim
-              lewat pesan singkat berisiko terlewat sehingga unit yang sedang bermasalah terlanjur
-              dipesan oleh penyewa baru.”
+              “Pengelola butuh alur laporan kerusakan yang terhubung ke status unit, agar unit
+              bermasalah tidak terlanjur dipesan penyewa baru.”
             </p>
-            <p className="mt-3 text-sm italic text-sloth-300">
-              How Might We (HMW-04): Bagaimana kita dapat memudahkan pegawai melaporkan temuan
-              kerusakan beserta foto buktinya, sehingga pengelola dapat segera menilai dampak
-              sewa, mencatat tindak lanjut, dan memblokir unit sementara hingga perbaikan selesai?
+            <p className="mt-2 text-sm italic text-sloth-300">
+              HMW-04: Bagaimana memudahkan pegawai melapor kerusakan beserta foto, agar pengelola
+              bisa langsung menilai dampak sewa dan memblokir unit sementara?
             </p>
           </div>
 
           <PhaseBridge
             from="Define"
             to="Ideate"
-            text="Penetapan PS-01 s/d PS-04 dan empat kelompok HMW mempersempit eksplorasi ide hanya pada fitur yang berdampak langsung pada kepastian jadwal, kejelasan tugas, bukti kerja visual, dan pemblokiran unit rusak."
+            text="Rumusan PS & HMW menyaring ide hanya pada fitur inti: kepastian jadwal, tugas pegawai, bukti kerja, dan pemblokiran unit rusak."
           />
         </section>
 
@@ -843,12 +819,11 @@ export default function App() {
 
           <div className="reveal">
             <h3 className="mt-10 font-display text-lg font-bold text-white">
-              Sketsa Desain Awal Individu (I04, I06, I13, I23, I24, I25, I31, I41)
+              Sketsa Desain Awal Individu (8 Sketsa)
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-sloth-300">
-              Dari total 17 ide <em>Quick Wins</em> kelompok, saya menuangkan{' '}
-              <strong>8 sketsa tangan di kertas bergaris</strong> untuk mengevaluasi kepadatan
-              informasi dan tata letak aksi utama sebelum masuk ke Figma:
+              Eksplorasi tata letak fitur prioritas (<code>I04, I06, I13, I23, I24, I25, I31, I41</code>)
+              sebelum masuk ke Figma:
             </p>
           </div>
 
@@ -870,7 +845,7 @@ export default function App() {
           <PhaseBridge
             from="Ideate"
             to="Prototype"
-            text="Fitur P0 yang lolos matriks Impact × Effort beserta tata letak dari 8 sketsa awal diterjemahkan langsung ke dalam Information Architecture, wireflow 7 modul (WF-01–WF-07), dan sistem desain visual ui-kit-makelar-v1."
+            text="Fitur P0 dan 8 sketsa awal diterjemahkan ke wireflow 7 modul (WF-01–WF-07) dan sistem desain ui-kit-makelar-v1."
           />
         </section>
 
@@ -939,7 +914,7 @@ export default function App() {
             src="/images/ui-kit.png"
             filename="ui-kit.png"
             figureLabel="Gambar 1"
-            caption="Sistem desain ui-kit-makelar-v1 (7 Deadly Sins Palette, tipografi Plus Jakarta Sans & Inter, ikon 24px, form fields, upload dropzone, status badges, sidebar bernotifikasi, dan calendar unit cards). Artefak ini menjaga konsistensi visual di seluruh 43 layar prototipe."
+            caption="Sistem desain ui-kit-makelar-v1 (palet warna, tipografi, komponen form, status badge, dan kartu unit)."
             sourceHint="Halaman Ui Kit Figma"
             onZoom={setLightbox}
           />
@@ -948,7 +923,7 @@ export default function App() {
             src="/images/kalender-reservasi.png"
             filename="kalender-reservasi.png"
             figureLabel="Gambar 2"
-            caption="Layar WF-01 / 03 Kalender & Reservasi (Pengelola) yang menampilkan status unit secara real-time beserta sidebar navigasi dengan badge penghitung antrean Review Bukti dan Kerusakan."
+            caption="Layar Kalender & Reservasi (Pengelola) dengan status unit real-time dan badge antrean di sidebar."
             sourceHint="Halaman Prototype Figma → WF-01 / 03 Kalender & Reservasi"
             onZoom={setLightbox}
           />
@@ -956,34 +931,26 @@ export default function App() {
           {/* Primary Scenario WF-07 */}
           <div className="reveal mt-12 rounded-2xl border border-pride-500/30 bg-sloth-900/50 p-6">
             <div className="inline-flex items-center gap-2 rounded-full bg-pride-500/15 px-3 py-1 text-xs font-semibold text-pride-300">
-              <Sparkles className="w-3.5 h-3.5" /> Skenario Utama (HMW-04) · WF-07 Laporan Kerusakan &
-              Pemblokiran Unit
+              <Sparkles className="w-3.5 h-3.5" /> Skenario Utama (HMW-04) · WF-07 Laporan Kerusakan
             </div>
             <h3 className="mt-3 font-display text-xl font-bold text-white">
-              Pelaporan Kerusakan Lapangan hingga Evaluasi Dampak & Pemblokiran Unit
+              Alur Pelaporan Kerusakan hingga Pemblokiran Unit
             </h3>
-            <ol className="mt-4 space-y-3 text-sm leading-relaxed text-sloth-300 list-decimal list-inside">
+            <ol className="mt-4 space-y-2.5 text-sm leading-relaxed text-sloth-300 list-decimal list-inside">
               <li>
-                <strong className="text-white">Langkah 1 (Pegawai — Laporkan Kerusakan):</strong>{' '}
-                Pegawai membuka menu <code>Laporkan Kerusakan</code>, memilih unit (otomatis terisi
-                jika dari Detail Tugas, mis. <em>Vila Melati · Kamar utama</em>), menuliskan gejala
-                kerusakan (<em>“AC kamar utama tidak menyala”</em>), mengunggah foto bukti, dan
-                menentukan perkiraan tingkat keparahan (
-                <span className="text-greed-400 font-medium">Sedang</span>) (lihat Gambar 3).
+                <strong className="text-white">Pegawai Lapor Kerusakan (Gambar 3):</strong> Pilih
+                unit (<em>Vila Melati</em>), tulis gejala, unggah foto bukti, dan tentukan tingkat
+                kerusakan (<span className="text-greed-400 font-medium">Sedang</span>).
               </li>
               <li>
-                <strong className="text-white">Langkah 2 (Pengelola — Detail Kerusakan KR-008):</strong>{' '}
-                Angka badge pada sidebar <code>Kerusakan</code> memandu pengelola memeriksa foto
-                bukti dan menilai apakah kerusakan <strong>Menghambat penyewaan?</strong> (
-                <span className="text-wrath-400 font-medium">Ya / Tidak</span>) serta menuliskan
-                rencana tindak lanjut (lihat Gambar 4).
+                <strong className="text-white">Pengelola Cek Detail KR-008 (Gambar 4):</strong> Cek
+                foto kerusakan dari badge <code>Kerusakan</code>, lalu nilai apakah{' '}
+                <strong>Menghambat penyewaan?</strong> (<span className="text-wrath-400 font-medium">Ya / Tidak</span>).
               </li>
               <li>
-                <strong className="text-white">Langkah 3 (Keputusan & Pemblokiran Unit):</strong>{' '}
-                Jika menghambat penyewaan, pengelola menekan <code>Buka Detail Unit</code> untuk
-                memblokir unit sementara pada kalender sehingga unit tidak terlanjur dipesan
-                penyewa baru hingga perbaikan selesai; jika tidak menghambat, pengelola cukup
-                menekan <code>Simpan Tindak Lanjut</code>.
+                <strong className="text-white">Blokir Unit / Tindak Lanjut:</strong> Klik{' '}
+                <code>Buka Detail Unit</code> untuk memblokir unit sementara di kalender agar aman
+                dari pemesanan baru.
               </li>
             </ol>
           </div>
@@ -992,7 +959,7 @@ export default function App() {
             src="/images/wf07-lapor-kerusakan.png"
             filename="wf07-lapor-kerusakan.png"
             figureLabel="Gambar 3"
-            caption="Layar WF-07 Laporkan Kerusakan pada sisi Pegawai (Dina) untuk mendokumentasikan temuan kerusakan di Vila Melati (Kamar utama), mengunggah foto bukti, dan menentukan kategori serta perkiraan tingkat keparahan."
+            caption="WF-07 Laporkan Kerusakan (Pegawai) — input lokasi temuan, gejala, foto bukti, dan tingkat keparahan."
             sourceHint="Halaman Prototype Figma → WF-07 Laporkan Kerusakan (Pegawai)"
             onZoom={setLightbox}
           />
@@ -1001,7 +968,7 @@ export default function App() {
             src="/images/wf07-detail-kerusakan.jpg"
             filename="wf07-detail-kerusakan.jpg"
             figureLabel="Gambar 4"
-            caption="Layar WF-07 Detail Kerusakan (KR-008 · Vila Melati) pada sisi Pengelola untuk memeriksa foto bukti kerusakan, menentukan apakah kerusakan menghambat penyewaan, mencatat tindak lanjut, dan membuka Detail Unit untuk pemblokiran sementara."
+            caption="WF-07 Detail Kerusakan KR-008 (Pengelola) — evaluasi dampak sewa, rencana tindak lanjut, dan akses blokir unit."
             sourceHint="Halaman Prototype Figma → WF-07 Detail Kerusakan (Pengelola)"
             onZoom={setLightbox}
           />
@@ -1049,7 +1016,7 @@ export default function App() {
           <PhaseBridge
             from="Prototype"
             to="Test"
-            text="Setelah seluruh 43 layar high-fidelity terhubung sesuai alur WF-01 s/d WF-07, prototipe dievaluasi secara internal dan disiapkan untuk pengujian langsung bersama pengguna lapangan guna memvalidasi kejelasan label status dan proto-persona Pegawai (P1)."
+            text="Prototipe 43 layar dievaluasi dan diuji coba langsung bersama pengguna untuk menemukan prioritas perbaikan."
           />
         </section>
 
@@ -1058,17 +1025,15 @@ export default function App() {
           <SectionHeading
             number="06"
             badge="Test"
-            title="Evaluasi, Revisi Desain, dan Rencana Pengujian"
-            subtitle="Transparansi evaluasi internal Before–After serta rancangan skenario Usability Testing & target SUS."
+            title="Evaluasi, Revisi Desain, dan Usability Testing"
+            subtitle="Dokumentasi pengujian awal, perbaikan prioritas Detail Reservasi, serta evaluasi Before–After."
           />
 
           <div className="reveal rounded-xl border border-envy-500/30 bg-envy-500/5 p-4 text-sm text-sloth-300">
-            <strong className="text-envy-300">Catatan Evaluasi & Pengujian:</strong> Pengujian{' '}
-            <em>Usability Testing</em> awal terhadap prototipe interaktif telah dilaksanakan
-            secara langsung untuk memvalidasi kejelasan alur kerja dan menemukan titik perbaikan
-            prioritas (seperti pada halaman <em>Detail Reservasi</em>). Adapun pengukuran skor
-            kuantitatif <em>System Usability Scale (SUS)</em> dengan skala responden lapangan lebih
-            luas direncanakan pada tahap iterasi berikutnya.
+            <strong className="text-envy-300">Ringkasan Pengujian:</strong> Uji coba prototipe awal
+            telah dilakukan langsung bersama pengguna dan menghasilkan temuan perbaikan prioritas
+            pada halaman <em>Detail Reservasi</em>. Pengukuran skor kuantitatif <em>SUS</em> skala
+            luas disiapkan untuk iterasi berikutnya.
           </div>
 
           {/* Dokumentasi Usability Testing */}
@@ -1079,7 +1044,7 @@ export default function App() {
                   setLightbox({
                     src: '/images/dokumentasi-usability.jpg',
                     caption:
-                      'Gambar 5. Dokumentasi sesi Usability Testing prototipe interaktif Sewa Properti bersama pengguna untuk mengevaluasi kejelasan alur dan menggali temuan perbaikan.',
+                      'Gambar 5. Dokumentasi sesi Usability Testing prototipe interaktif Sewa Properti.',
                   })
                 }
                 className="group relative overflow-hidden rounded-xl border border-sloth-700 bg-sloth-950 shadow-lg cursor-zoom-in transition hover:border-pride-500/60"
@@ -1097,33 +1062,23 @@ export default function App() {
                 Gambar 5 · Dokumentasi Usability Testing
               </div>
               <h3 className="font-display text-lg font-bold text-white">
-                Sesi Uji Coba Prototipe Interaktif Bersama Pengguna
+                Sesi Uji Coba Prototipe Interaktif
               </h3>
               <p className="text-sm leading-relaxed text-sloth-300">
-                Pengguna mencoba langsung prototipe interaktif <strong>Sewa Properti</strong>{' '}
-                melalui perangkat laptop sambil diamati alur navigasi, pemahaman label status, serta
-                kendala yang ditemui selama menjalankan skenario operasional.
+                Pengguna mencoba langsung alur prototipe di laptop untuk menguji kejelasan navigasi,
+                label status, dan kemudahan koordinasi operasional.
               </p>
-              <p className="text-xs leading-relaxed text-sloth-400">
-                Dari sesi pengujian ini ditemukan kebutuhan penting pada halaman{' '}
-                <strong className="text-sloth-200">Detail Reservasi</strong> agar menampilkan nama
-                penanggung jawab unit secara langsung di bawah kolom <em>Tugas terkait</em>.
-                <span className="block mt-1.5 text-pride-300">
-                  Klik foto untuk memperbesar tampilan.
-                </span>
-              </p>
+              <p className="text-xs text-pride-300">Klik foto untuk memperbesar.</p>
             </div>
           </div>
 
           <div className="reveal reveal-delay-1 mt-6 grid gap-4 sm:grid-cols-2">
             <div className="rounded-xl border border-sloth-800 bg-sloth-900/50 p-5">
               <div className="text-xs font-bold uppercase text-sloth-400">
-                Sebelum Revisi (Wireframe Awal)
+                Sebelum Revisi (Wireframe)
               </div>
               <p className="mt-2 text-sm leading-relaxed text-sloth-400">
-                Status unit dan tugas hanya dibedakan lewat teks monokrom sehingga sulit membedakan
-                unit <em>Tersedia</em>, <em>Menunggu Review</em>, atau <em>Diblokir</em> secara
-                cepat; hierarki tombol Setujui vs Minta Revisi juga belum cukup kontras.
+                Status unit hanya berupa teks monokrom dan hierarki tombol aksi belum cukup kontras.
               </p>
             </div>
             <div className="rounded-xl border border-envy-500/30 bg-envy-500/5 p-5">
@@ -1131,9 +1086,8 @@ export default function App() {
                 Sesudah Revisi (High-Fidelity)
               </div>
               <p className="mt-2 text-sm leading-relaxed text-sloth-300">
-                Diterapkan <em>status badge</em> semantik (Emerald, Gold, Crimson), badge penghitung
-                antrean di sidebar, pemisahan tombol solid vs outline, serta layar khusus{' '}
-                <em>edge case</em> (Jadwal Bentrok, Unit Diblokir, dan Dialog Minta Revisi).
+                Ditambahkan <em>status badge</em> semantik, badge antrean sidebar, serta layar{' '}
+                <em>edge case</em> (Jadwal Bentrok, Unit Diblokir, Dialog Revisi).
               </p>
             </div>
           </div>
@@ -1214,12 +1168,10 @@ export default function App() {
 
           <div className="reveal space-y-5 text-base leading-relaxed text-sloth-300">
             <p>
-              Melalui lima tahapan <em>Design Thinking</em>, rancangan{' '}
-              <strong className="text-white">Sewa Properti</strong> menghasilkan{' '}
-              <strong className="text-white">7 modul operasional terpadu (43 layar)</strong> yang
-              ditopang oleh sistem desain <code>ui-kit-makelar-v1</code>. Seluruh siklus—dari
-              pencatatan reservasi anti-bentrok, penugasan pegawai, verifikasi bukti kebersihan,
-              hingga pemblokiran unit rusak—kini terdokumentasi secara transparan.
+              Melalui <em>Design Thinking</em>, <strong className="text-white">The Property</strong>{' '}
+              menghasilkan <strong className="text-white">7 modul (43 layar)</strong> dengan sistem
+              desain <code>ui-kit-makelar-v1</code>—menyatukan reservasi anti-bentrok, bukti kerja
+              pegawai, dan pemblokiran unit rusak.
             </p>
 
             <div className="reveal reveal-delay-1 rounded-2xl border border-sloth-800 bg-sloth-900/60 p-6">
@@ -1227,12 +1179,11 @@ export default function App() {
                 Keputusan Desain yang Berubah Setelah Riset
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-sloth-300">
-                Awalnya konsep aplikasi cenderung mengarah pada katalog pencarian properti untuk
-                calon penyewa. Namun wawancara (R1, R3, R4, R5) membuktikan bahwa akar masalah
-                justru bersumber dari <strong>operasional internal pengelola yang tidak sinkron</strong>
-                . Karena itu, fokus MVP digeser total menjadi aplikasi operasional dua peran dengan
-                fitur wajib verifikasi foto bukti, dialog alasan revisi (<code>WF-06</code>), dan
-                pemblokiran unit rusak di kalender (<code>WF-07</code>).
+                Konsep awal berupa katalog pencari sewa digeser menjadi{' '}
+                <strong>aplikasi operasional internal dua peran</strong> setelah wawancara
+                membuktikan akar masalah ada pada koordinasi pengelola–pegawai, sehingga fitur
+                verifikasi bukti (<code>WF-06</code>) dan pemblokiran unit rusak (<code>WF-07</code>)
+                menjadi inti MVP.
               </p>
             </div>
           </div>
