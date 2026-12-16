@@ -1081,10 +1081,62 @@ export default function App() {
           />
 
           <div className="reveal rounded-xl border border-envy-500/30 bg-envy-500/5 p-4 text-sm text-sloth-300">
-            <strong className="text-envy-300">Ringkasan Pengujian:</strong> Uji coba prototipe awal
-            telah dilakukan langsung bersama pengguna dan menghasilkan temuan perbaikan prioritas
-            pada halaman <em>Detail Reservasi</em>. Pengukuran skor kuantitatif <em>SUS</em> skala
-            luas disiapkan untuk iterasi berikutnya.
+            <strong className="text-envy-300">Ringkasan Pengujian:</strong> Uji coba prototipe
+            interaktif telah dilakukan langsung kepada <strong>3 peserta</strong> (2 peserta pada
+            alur <em>Laporan Kerusakan · WF-07</em> dan 1 peserta pada alur{' '}
+            <em>Penugasan · WF-05</em>). Ketiga peserta menilai alur sudah sesuai dan menyetujuinya,
+            disertai satu usulan perbaikan prioritas pada halaman <em>Detail Reservasi</em>.
+          </div>
+
+          {/* Tabel Hasil Pengujian Alur (3 Peserta) */}
+          <div className="reveal reveal-delay-1 mt-6 overflow-hidden rounded-2xl border border-sloth-800 bg-sloth-900/50">
+            <div className="border-b border-sloth-800 bg-sloth-950/60 px-5 py-3">
+              <h3 className="font-display text-sm font-bold text-white">
+                Hasil Uji Coba Alur Prototipe (3 Peserta)
+              </h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead className="border-b border-sloth-800 bg-sloth-950/40 text-sloth-400">
+                  <tr>
+                    <th className="px-5 py-3 font-semibold">Alur yang Diuji</th>
+                    <th className="px-5 py-3 font-semibold">Peserta</th>
+                    <th className="px-5 py-3 font-semibold">Hasil</th>
+                    <th className="px-5 py-3 font-semibold">Keterangan</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-sloth-800/80 text-sloth-300">
+                  <tr>
+                    <td className="px-5 py-3.5 font-medium text-white">
+                      Laporan Kerusakan & Evaluasi Dampak (<code>WF-07</code>)
+                    </td>
+                    <td className="px-5 py-3.5">2 orang</td>
+                    <td className="px-5 py-3.5">
+                      <span className="inline-flex items-center rounded-full bg-envy-500/15 border border-envy-500/30 px-2.5 py-0.5 text-xs font-semibold text-envy-300">
+                        Sesuai & Disetujui
+                      </span>
+                    </td>
+                    <td className="px-5 py-3.5 text-sloth-400">
+                      Kedua peserta memahami alur pelaporan hingga tindak lanjut tanpa kendala.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="px-5 py-3.5 font-medium text-white">
+                      Penugasan Pegawai (<code>WF-05</code>)
+                    </td>
+                    <td className="px-5 py-3.5">1 orang</td>
+                    <td className="px-5 py-3.5">
+                      <span className="inline-flex items-center rounded-full bg-envy-500/15 border border-envy-500/30 px-2.5 py-0.5 text-xs font-semibold text-envy-300">
+                        Sesuai & Disetujui
+                      </span>
+                    </td>
+                    <td className="px-5 py-3.5 text-sloth-400">
+                      Peserta menyetujui alur pembagian dan pemantauan tugas tanpa kendala.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           {/* Dokumentasi Usability Testing */}
